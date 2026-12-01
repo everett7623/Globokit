@@ -5,7 +5,8 @@
 // 更新时间: 2026-11-27
 
 import Link from 'next/link'
-import { CalendarClock, CheckCircle2, FolderKanban, ShieldCheck } from 'lucide-react'
+import { BookOpenText, CalendarClock, CheckCircle2, FolderKanban, ShieldCheck } from 'lucide-react'
+import { getGuidesForTool } from '@/lib/guides'
 import type { ToolMeta } from '@/lib/tools/registry'
 
 interface ToolGuideSectionProps {
@@ -16,6 +17,7 @@ export function ToolGuideSection({ tool }: ToolGuideSectionProps) {
   const summary = tool.seoDescription ?? tool.description
   const useCases = tool.useCases ?? []
   const keywords = tool.keywords ?? []
+  const relatedGuides = getGuidesForTool(tool.slug)
 
   return (
     <section
@@ -106,6 +108,24 @@ export function ToolGuideSection({ tool }: ToolGuideSectionProps) {
           </div>
         </div>
       </div>
+
+      {relatedGuides.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/70 pt-4 dark:border-white/10">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <BookOpenText className="h-3.5 w-3.5 text-emerald-600 dark:text-cyan-300" aria-hidden="true" />
+            配套实操指南：
+          </span>
+          {relatedGuides.map((guide) => (
+            <Link
+              key={guide.slug}
+              href={`/guides/${guide.slug}`}
+              className="rounded-md border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-1 text-xs font-medium text-emerald-800 transition-colors hover:border-emerald-300 hover:bg-emerald-100/70 dark:border-cyan-300/25 dark:bg-cyan-300/10 dark:text-cyan-200"
+            >
+              {guide.shortTitle} →
+            </Link>
+          ))}
+        </div>
+      )}
 
       {keywords.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2 pt-1">

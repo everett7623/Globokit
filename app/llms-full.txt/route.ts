@@ -4,6 +4,7 @@
 // 作者: everettlabs
 // 更新时间: 2026-11-25
 
+import { TRADE_GUIDES } from '@/lib/guides'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 import { TOOL_REGISTRY, getActiveCategories, getToolsByCategory } from '@/lib/tools/registry'
 
@@ -26,6 +27,16 @@ function buildLlmsFullTxt(): string {
     `- 精简索引: ${SITE_URL}/llms.txt`,
     `- 站点地图: ${SITE_URL}/sitemap.xml`,
   ]
+
+  lines.push('', `## 外贸实操指南（${TRADE_GUIDES.length} 篇）`)
+  for (const guide of TRADE_GUIDES) {
+    lines.push('', `### ${guide.title}`)
+    lines.push(`- URL: ${SITE_URL}/guides/${guide.slug}`)
+    lines.push(`- 分类: ${guide.category}`)
+    lines.push(`- 摘要: ${guide.summary}`)
+    lines.push(`- 核心要点: ${guide.keyTakeaways.join('；')}`)
+    lines.push(`- 更新日期: ${guide.updatedAt}`)
+  }
 
   for (const category of categories) {
     const tools = grouped[category]

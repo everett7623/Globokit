@@ -7,6 +7,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { ToolGuideSection } from '@/components/tools/tool-guide-section'
+import { isEnToolSlug } from '@/lib/i18n/en-tools'
 import { buildAbsoluteUrl, buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 import { getToolBySlug } from './registry'
@@ -24,11 +25,23 @@ export function createToolMetadata(slug: string): Metadata {
   const url = buildAbsoluteUrl(tool.href)
   const ogImageUrl = buildAbsoluteUrl(`/api/og?slug=${encodeURIComponent(tool.slug)}`)
 
+  const hasEnPage = isEnToolSlug(tool.slug)
+  const alternates: Metadata['alternates'] = hasEnPage
+    ? {
+        canonical: url,
+        languages: {
+          'zh-CN': url,
+          en: buildAbsoluteUrl(`/en/tools/${tool.slug}`),
+          'x-default': url,
+        },
+      }
+    : { canonical: url }
+
   return {
     title,
     description,
     keywords: tool.keywords,
-    alternates: { canonical: url },
+    alternates,
     openGraph: {
       title,
       description,

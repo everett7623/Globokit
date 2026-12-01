@@ -22,7 +22,14 @@ const ogImageUrl = buildAbsoluteUrl('/opengraph-image')
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: '/' },
+  alternates: {
+    canonical: '/',
+    languages: {
+      'zh-CN': buildAbsoluteUrl('/'),
+      en: buildAbsoluteUrl('/en'),
+      'x-default': buildAbsoluteUrl('/'),
+    },
+  },
   title: `${SITE_NAME} - 外贸实用工具集`,
   description: siteDescription,
   keywords: '外贸工具,外贸报价,利润计算,人民币大写,英文大小写,特殊字符,数字转英文,中文拼音,国际节假日,世界时间,货币符号,装柜计算,商业发票,装箱单',

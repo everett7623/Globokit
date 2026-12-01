@@ -7,6 +7,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { CompanyProfileBar } from '@/components/tools/company-profile-bar'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
 import { EnhancedAlert } from '@/components/ui/enhanced-alert'
 import {
@@ -114,6 +115,19 @@ export default function ShippingMarkGeneratorPage() {
         <h1 className="mb-2 text-3xl font-bold">外贸唛头生成器</h1>
         <p className="text-muted-foreground">填写收货人代号、订单号、目的港与箱号风格，一键生成外箱印刷唛头与逐箱标签，支持复制到标签软件。</p>
       </div>
+
+      <CompanyProfileBar
+        scopeLabel="常用主唛代号"
+        onCollect={() => ({
+          defaultMarkPrefix: form.consigneeMark,
+        })}
+        onApply={(profile) =>
+          setForm((current) => ({
+            ...current,
+            consigneeMark: profile.defaultMarkPrefix || current.consigneeMark,
+          }))
+        }
+      />
 
       {computation.error && <EnhancedAlert type="error" title="生成失败" message={computation.error} action={{ label: '重置', onClick: () => setForm(createInitialForm()) }} className="mb-6" />}
 

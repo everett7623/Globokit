@@ -6,6 +6,8 @@
 
 import type { MetadataRoute } from 'next'
 import { getAllCountryCodes } from '@/lib/country-guide'
+import { TRADE_GUIDES } from '@/lib/guides'
+import { EN_TOP_TOOLS, isEnToolSlug } from '@/lib/i18n/en-tools'
 import { SITE_URL } from '@/lib/site'
 import { TOOL_REGISTRY } from '@/lib/tools/registry'
 
@@ -25,6 +27,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(latestToolDate),
       changeFrequency: 'weekly',
       priority: 1,
+      alternates: {
+        languages: {
+          'zh-CN': absoluteUrl('/'),
+          en: absoluteUrl('/en'),
+        },
+      },
+    },
+    {
+      url: absoluteUrl('/en'),
+      lastModified: new Date('2026-12-01'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          'zh-CN': absoluteUrl('/'),
+          en: absoluteUrl('/en'),
+        },
+      },
     },
     {
       url: absoluteUrl('/resources'),
@@ -37,6 +57,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(latestToolDate),
       changeFrequency: 'weekly',
       priority: 0.9,
+    },
+    {
+      url: absoluteUrl('/guides'),
+      lastModified: new Date('2026-12-01'),
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: absoluteUrl('/country'),
@@ -67,6 +93,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(tool.updatedAt),
       changeFrequency: 'monthly' as const,
       priority: tool.badge === '热门' ? 0.9 : 0.8,
+      ...(isEnToolSlug(tool.slug)
+        ? {
+            alternates: {
+              languages: {
+                'zh-CN': absoluteUrl(tool.href),
+                en: absoluteUrl(`/en/tools/${tool.slug}`),
+              },
+            },
+          }
+        : {}),
+    })),
+    ...EN_TOP_TOOLS.map((tool) => ({
+      url: absoluteUrl(`/en/tools/${tool.slug}`),
+      lastModified: new Date('2026-12-01'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+      alternates: {
+        languages: {
+          'zh-CN': absoluteUrl(`/tools/${tool.slug}`),
+          en: absoluteUrl(`/en/tools/${tool.slug}`),
+        },
+      },
+    })),
+    ...TRADE_GUIDES.map((guide) => ({
+      url: absoluteUrl(`/guides/${guide.slug}`),
+      lastModified: new Date(guide.updatedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
     })),
     ...getAllCountryCodes().map((code) => ({
       url: absoluteUrl(`/country/${code}`),

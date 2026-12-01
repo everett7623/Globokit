@@ -39,6 +39,7 @@ const STORAGE_KEYS = [
   { key: 'globokit-pinned-tools', usage: '保存你在首页置顶的最多 8 个常用外贸工具' },
   { key: 'globokit-recent-tools', usage: '记录你最近访问的 6 个工具，便于全局速搜弹窗快速切换' },
   { key: 'globokit-packing-draft', usage: '装箱单生成器的浏览器本地自动草稿，防止刷新页面丢失填写内容' },
+  { key: 'globokit-company-profile', usage: '用户主动保存的外贸单证默认公司抬头（卖方名、地址、联系方式、起运港与主唛前缀），供发票/装箱单/唛头复用' },
   { key: 'currencyFavorites', usage: '货币符号页的收藏币种' },
   { key: 'worldTimeFavorites', usage: '世界时间页的收藏城市' },
   { key: 'countryFavorites', usage: '国家信息页的收藏国家' },
@@ -125,7 +126,7 @@ export default function PrivacyPage() {
         <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">
           对本政策或数据处理方式有疑问，请通过 <a href="https://github.com/everett7623/Globokit/issues" target="_blank" rel="noopener noreferrer" className="font-medium text-emerald-700 underline-offset-4 hover:underline dark:text-cyan-300">GitHub Issues</a> 联系我们。政策更新后会在此页面发布并更新日期。
         </p>
-        <p className="text-xs text-slate-400">最后更新：2026-11-25</p>
+        <p className="text-xs text-slate-400">最后更新：2026-12-01</p>
       </section>
 
       <p className="text-sm text-slate-500 dark:text-slate-400">

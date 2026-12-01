@@ -5,7 +5,7 @@
 // 更新时间: 2026-07-15
 
 import Link from 'next/link'
-import { ExternalLink, Home, Menu, PackageCheck, Search, X } from 'lucide-react'
+import { BookOpenText, ExternalLink, Home, Menu, PackageCheck, Search, X } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Badge } from '@/components/ui/badge'
 import { TOOL_REGISTRY, type ToolMeta } from '@/lib/tools/registry'
@@ -79,6 +79,20 @@ export function MobileNavigation({
             >
               <Home className="h-4 w-4" />
               首页
+            </Link>
+
+            <Link
+              href="/guides"
+              onClick={onClose}
+              className={cn(
+                'flex items-center gap-2 rounded-md px-3 py-2.5 text-base font-medium',
+                pathname.startsWith('/guides')
+                  ? 'bg-emerald-50 text-emerald-700 dark:bg-cyan-300/10 dark:text-cyan-200'
+                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10'
+              )}
+            >
+              <BookOpenText className="h-4 w-4" />
+              实操指南
             </Link>
 
             <Link

@@ -7,6 +7,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { CompanyProfileBar } from '@/components/tools/company-profile-bar'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
 import { EnhancedAlert } from '@/components/ui/enhanced-alert'
 import { createId } from '@/lib/utils'
@@ -139,6 +140,21 @@ export default function PackingListGeneratorPage() {
         <h1 className="mb-2 text-3xl font-bold">装箱单生成器</h1>
         <p className="text-muted-foreground">支持从 Excel 直接粘贴批量导入明细，自动汇总箱数、数量、毛净重与 CBM，输出 A4 版式 PACKING LIST，可打印导出 PDF 或导出 CSV 给 Excel。填写内容自动保存为本地草稿。</p>
       </div>
+
+      <CompanyProfileBar
+        scopeLabel="发货人公司名与常用起运港"
+        onCollect={() => ({
+          companyName: form.exporter,
+          defaultPortOfLoading: form.portOfLoading,
+        })}
+        onApply={(profile) =>
+          setForm((current) => ({
+            ...current,
+            exporter: profile.companyName || current.exporter,
+            portOfLoading: profile.defaultPortOfLoading || current.portOfLoading,
+          }))
+        }
+      />
 
       {computation.error && <EnhancedAlert type="error" title="生成失败" message={computation.error} action={{ label: '重置', onClick: () => setForm(createInitialForm()) }} className="mb-6 print:hidden" />}
 

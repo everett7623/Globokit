@@ -7,6 +7,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { CompanyProfileBar } from '@/components/tools/company-profile-bar'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
 import { createId } from '@/lib/utils'
 import { EnhancedAlert } from '@/components/ui/enhanced-alert'
@@ -75,6 +76,29 @@ export default function InvoiceGeneratorPage() {
         <h1 className="mb-2 text-3xl font-bold">商业发票/形式发票生成器</h1>
         <p className="text-muted-foreground">填写买卖双方、贸易条款与明细，实时生成 A4 版式发票，可复制纯文本粘贴到邮件，或打印导出 PDF 附给客户与货代。</p>
       </div>
+
+      <CompanyProfileBar
+        scopeLabel="卖方抬头、起运港与银行信息"
+        onCollect={() => ({
+          companyName: form.sellerName,
+          address: form.sellerAddress,
+          tel: form.sellerTel,
+          email: form.sellerEmail,
+          defaultPortOfLoading: form.portOfLoading,
+          bankDetails: form.bankDetails,
+        })}
+        onApply={(profile) =>
+          setForm((current) => ({
+            ...current,
+            sellerName: profile.companyName || current.sellerName,
+            sellerAddress: profile.address || current.sellerAddress,
+            sellerTel: profile.tel || current.sellerTel,
+            sellerEmail: profile.email || current.sellerEmail,
+            portOfLoading: profile.defaultPortOfLoading || current.portOfLoading,
+            bankDetails: profile.bankDetails || current.bankDetails,
+          }))
+        }
+      />
 
       {computation.error && <EnhancedAlert type="error" title="生成失败" message={computation.error} action={{ label: '重置为示例', onClick: () => setForm(createInvoiceFormState()) }} className="mb-6 print:hidden" />}
 

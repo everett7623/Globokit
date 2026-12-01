@@ -3,6 +3,9 @@ const path = require('node:path')
 
 const scripts = [
   'assert-discount-volume.cjs',
+  'assert-container-load.cjs',
+  'assert-share-state.cjs',
+  'assert-company-profile.cjs',
   'assert-version-consistency.cjs',
   'assert-barcode-renderer.cjs',
   'assert-unit-converter.cjs',
@@ -17,6 +20,8 @@ const scripts = [
   'assert-tiered-quote.cjs',
   'assert-order-break-even.cjs',
   'assert-catalog-integrity.cjs',
+  'assert-guides-integrity.cjs',
+  'assert-en-i18n.cjs',
   'assert-category-backfill.cjs',
   'assert-remittance-cost.cjs',
   'assert-inquiry-priority.cjs',

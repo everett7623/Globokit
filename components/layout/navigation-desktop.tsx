@@ -5,7 +5,7 @@
 // 更新时间: 2026-07-15
 
 import Link from 'next/link'
-import { BriefcaseBusiness, ChevronDown, PackageCheck, Search } from 'lucide-react'
+import { BookOpenText, BriefcaseBusiness, ChevronDown, PackageCheck, Search } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import type { ToolCategory, ToolMeta } from '@/lib/tools/registry'
 import { cn } from '@/lib/utils'
@@ -88,6 +88,17 @@ export function DesktopNavigation({
           onClose={onClose}
         />
       </div>
+
+      <Link
+        href="/guides"
+        className={cn(
+          'inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-cyan-200',
+          pathname.startsWith('/guides') ? 'text-slate-950 dark:text-white' : 'text-slate-600 dark:text-slate-300'
+        )}
+      >
+        <BookOpenText className="h-4 w-4" />
+        实操指南
+      </Link>
 
       <Link
         href="/resources"
