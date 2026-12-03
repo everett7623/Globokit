@@ -6,6 +6,7 @@
 
 import { Calculator, CheckCircle2, CircleQuestionMark, Table2 } from 'lucide-react'
 import type { TradeGuide } from '@/lib/guides'
+import { GuideDiagramSlot } from './guide-diagram-slot'
 
 export function GuideContent({ guide }: { guide: TradeGuide }) {
   return (
@@ -22,12 +23,12 @@ export function GuideContent({ guide }: { guide: TradeGuide }) {
         </ul>
       </section>
 
-      {guide.sections.map((section) => (
-        <section
-          key={section.id}
-          id={section.id}
-          className="scroll-mt-24 space-y-4 rounded-lg border border-slate-200/80 bg-white/85 p-5 shadow-xs dark:border-white/10 dark:bg-slate-950/60 sm:p-6"
-        >
+      {guide.sections.map((section, sectionIndex) => (
+        <div key={section.id} className="space-y-8">
+          <section
+            id={section.id}
+            className="workstation-card scroll-mt-24 space-y-4 p-5 sm:p-6"
+          >
           <h2 className="text-xl font-semibold text-slate-950 dark:text-white">{section.title}</h2>
 
           {section.paragraphs.map((text) => (
@@ -102,7 +103,9 @@ export function GuideContent({ guide }: { guide: TradeGuide }) {
               ))}
             </ul>
           )}
-        </section>
+          </section>
+          {sectionIndex === 0 && <GuideDiagramSlot slug={guide.slug} />}
+        </div>
       ))}
 
       <section className="space-y-3">

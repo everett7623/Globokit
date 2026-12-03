@@ -25,7 +25,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 3. **算法与 UI 分离**：纯计算逻辑放 `lib/tools/{slug}.ts`（无副作用、可单测），页面与交互组件放 `app/tools/{slug}/`，超过 1000 行的静态数据抽离至 `lib/tools/data/*.json`。
 4. **React 19 & ESLint 10 约束**：严格遵守 `react-hooks/set-state-in-effect`，禁止在 `useEffect` 内同步调用 `setState`；订阅 `localStorage` 等外部状态必须使用 `useSyncExternalStore`（参见 `lib/client-hooks.ts`、`lib/recent-tools.ts`）。
 5. **Next.js 16 约束**：使用 `useSearchParams()` 的客户端组件必须包裹在 `<Suspense>` 中；动态路由 `params` 为 `Promise`，需 `await params`。
-6. **代码风格与体积**：代码注释与 Git commit 使用简体中文（技术术语保持英文），变量与函数名使用英文；新文件带结构化中文头注释；单文件保持简洁可维护（TSX 建议 ≤ 200 行，TS ≤ 300 行），优先复用 `components/ui/` 组件，保持克制的企业级风格。
+6. **代码风格与视觉设计**：代码注释与 Git commit 使用简体中文（技术术语保持英文），变量与函数名使用英文；新文件带结构化中文头注释；单文件保持简洁可维护（TSX 建议 ≤ 200 行，TS ≤ 300 行），优先复用 `components/ui/` 组件，所有界面与图表改动必须遵循 [`DESIGN.md`](DESIGN.md) 的精密外贸工作台规范与反 AI 味清单。
 
 ## 必跑验证门禁
 

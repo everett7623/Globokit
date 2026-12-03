@@ -1,9 +1,9 @@
 /*
- * 名称: 全局样式配置
- * 描述: 定义Tailwind CSS的基础样式、主题变量(Variables)及深色模式适配
+ * 名称: 全局样式与设计令牌配置
+ * 描述: 定义 Tailwind CSS v4 语义变量、深浅主题映射、精密工作台表面层级、微交互缓动与无障碍规范
  * 路径: Globokit/app/globals.css
  * 作者: everettlabs
- * 更新时间: 2026-01-12
+ * 更新时间: 2026-12-03
  */
 
 @import 'tailwindcss';
@@ -55,35 +55,21 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
 
   @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
   }
   @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
   }
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
@@ -94,520 +80,121 @@
   }
 }
 
-@utility trade-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
+/* 精密工作台统一卡片与表面层级（去玻璃拟态、强 1px 光学边界与细腻投影） */
+@utility workstation-card {
+  @apply rounded-lg border border-slate-200/90 bg-white dark:border-white/10 dark:bg-slate-900/90;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.02);
+  transition: border-color 160ms var(--ease-snappy), box-shadow 160ms var(--ease-snappy), background-color 160ms var(--ease-snappy);
 
   .dark & {
-    background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
-  }
-}
-
-@utility dark {
-  & .trade-grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
-  }
-
-  & .bg-white {
-    background-color: hsl(var(--card) / 0.86);
-  }
-
-  & .bg-white\/75 {
-    background-color: hsl(var(--card) / 0.86);
-  }
-
-  & .bg-white\/80 {
-    background-color: hsl(var(--card) / 0.86);
-  }
-
-  & .bg-white\/90 {
-    background-color: hsl(var(--card) / 0.86);
-  }
-
-  & .bg-white\/95 {
-    background-color: hsl(var(--card) / 0.86);
-  }
-
-  & .bg-gray-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-gray-50\/80 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-slate-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-slate-50\/70 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-emerald-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-emerald-50\/60 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-emerald-50\/70 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-emerald-50\/80 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-blue-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-cyan-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-green-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-indigo-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-lime-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-orange-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-purple-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-red-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-sky-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-teal-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-violet-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .bg-yellow-50 {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-
-  & .text-gray-950 {
-    color: hsl(210 40% 98%);
-  }
-
-  & .text-gray-900 {
-    color: hsl(210 40% 98%);
-  }
-
-  & .text-slate-950 {
-    color: hsl(210 40% 98%);
-  }
-
-  & .text-slate-900 {
-    color: hsl(210 40% 98%);
-  }
-
-  & .text-gray-800 {
-    color: hsl(214 32% 86%);
-  }
-
-  & .text-gray-700 {
-    color: hsl(214 32% 86%);
-  }
-
-  & .text-slate-800 {
-    color: hsl(214 32% 86%);
-  }
-
-  & .text-slate-700 {
-    color: hsl(214 32% 86%);
-  }
-
-  & .text-gray-600 {
-    color: hsl(215 20% 70%);
-  }
-
-  & .text-slate-600 {
-    color: hsl(215 20% 70%);
-  }
-
-  & .text-gray-500 {
-    color: hsl(215 20% 62%);
-  }
-
-  & .text-slate-500 {
-    color: hsl(215 20% 62%);
-  }
-
-  & .border-gray-100 {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-
-  & .border-gray-200 {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-
-  & .border-gray-300 {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-
-  & .border-slate-100 {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-
-  & .border-slate-200 {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-
-  & .shadow-slate-900\/10 {
-    --tw-shadow-color: rgb(0 0 0 / 0.3);
-    --tw-shadow: var(--tw-shadow-colored);
-  }
-
-  & .shadow-emerald-900\/5 {
-    --tw-shadow-color: rgb(0 0 0 / 0.3);
-    --tw-shadow: var(--tw-shadow-colored);
-  }
-
-  & .shadow-violet-900\/5 {
-    --tw-shadow-color: rgb(0 0 0 / 0.3);
-    --tw-shadow: var(--tw-shadow-colored);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
 }
 
 @utility premium-panel {
-  @apply rounded-lg border border-white/70 bg-white/80 shadow-xl shadow-slate-900/6 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60 dark:shadow-black/20;
+  @apply workstation-card;
 }
 
 @utility tool-panel {
-  @apply rounded-lg border border-slate-200/80 bg-white/90 shadow-xs shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/70 dark:shadow-black/20;
+  @apply workstation-card;
 }
 
-@utility bg-white {
-  .dark & {
-    background-color: hsl(var(--card) / 0.86);
+/* 统一深色模式对历史浅色类名的平滑兜底（去重精简版） */
+@utility dark {
+  & .bg-white,
+  & .bg-white\/75,
+  & .bg-white\/80,
+  & .bg-white\/85,
+  & .bg-white\/90,
+  & .bg-white\/95 {
+    background-color: hsl(var(--card) / 0.92);
   }
-}
 
-@utility bg-white/75 {
-  .dark & {
-    background-color: hsl(var(--card) / 0.86);
+  & .bg-gray-50,
+  & .bg-gray-50\/80,
+  & .bg-slate-50,
+  & .bg-slate-50\/70,
+  & .bg-slate-50\/80,
+  & .bg-emerald-50,
+  & .bg-emerald-50\/60,
+  & .bg-emerald-50\/70,
+  & .bg-emerald-50\/80,
+  & .bg-blue-50,
+  & .bg-cyan-50,
+  & .bg-green-50,
+  & .bg-indigo-50,
+  & .bg-lime-50,
+  & .bg-orange-50,
+  & .bg-purple-50,
+  & .bg-red-50,
+  & .bg-sky-50,
+  & .bg-teal-50,
+  & .bg-violet-50,
+  & .bg-yellow-50 {
+    background-color: hsl(217 33% 15% / 0.82);
   }
-}
 
-@utility bg-white/80 {
-  .dark & {
-    background-color: hsl(var(--card) / 0.86);
-  }
-}
-
-@utility bg-white/90 {
-  .dark & {
-    background-color: hsl(var(--card) / 0.86);
-  }
-}
-
-@utility bg-white/95 {
-  .dark & {
-    background-color: hsl(var(--card) / 0.86);
-  }
-}
-
-@utility bg-gray-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-gray-50/80 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-slate-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-slate-50/70 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-emerald-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-emerald-50/60 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-emerald-50/70 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-emerald-50/80 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-blue-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-cyan-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-green-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-indigo-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-lime-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-orange-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-purple-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-red-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-sky-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-teal-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-violet-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility bg-yellow-50 {
-  .dark & {
-    background-color: hsl(217 33% 17% / 0.72);
-  }
-}
-
-@utility text-gray-950 {
-  .dark & {
+  & .text-gray-950,
+  & .text-gray-900,
+  & .text-slate-950,
+  & .text-slate-900 {
     color: hsl(210 40% 98%);
   }
-}
 
-@utility text-gray-900 {
-  .dark & {
-    color: hsl(210 40% 98%);
-  }
-}
-
-@utility text-slate-950 {
-  .dark & {
-    color: hsl(210 40% 98%);
-  }
-}
-
-@utility text-slate-900 {
-  .dark & {
-    color: hsl(210 40% 98%);
-  }
-}
-
-@utility text-gray-800 {
-  .dark & {
+  & .text-gray-800,
+  & .text-gray-700,
+  & .text-slate-800,
+  & .text-slate-700 {
     color: hsl(214 32% 86%);
   }
-}
 
-@utility text-gray-700 {
-  .dark & {
-    color: hsl(214 32% 86%);
+  & .text-gray-600,
+  & .text-slate-600 {
+    color: hsl(215 20% 72%);
   }
-}
 
-@utility text-slate-800 {
-  .dark & {
-    color: hsl(214 32% 86%);
-  }
-}
-
-@utility text-slate-700 {
-  .dark & {
-    color: hsl(214 32% 86%);
-  }
-}
-
-@utility text-gray-600 {
-  .dark & {
-    color: hsl(215 20% 70%);
-  }
-}
-
-@utility text-slate-600 {
-  .dark & {
-    color: hsl(215 20% 70%);
-  }
-}
-
-@utility text-gray-500 {
-  .dark & {
+  & .text-gray-500,
+  & .text-slate-500 {
     color: hsl(215 20% 62%);
   }
-}
 
-@utility text-slate-500 {
-  .dark & {
-    color: hsl(215 20% 62%);
-  }
-}
-
-@utility border-gray-100 {
-  .dark & {
+  & .border-gray-100,
+  & .border-gray-200,
+  & .border-gray-300,
+  & .border-slate-100,
+  & .border-slate-200 {
     border-color: hsl(217 33% 22% / 0.9);
   }
-}
 
-@utility border-gray-200 {
-  .dark & {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-}
-
-@utility border-gray-300 {
-  .dark & {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-}
-
-@utility border-slate-100 {
-  .dark & {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-}
-
-@utility border-slate-200 {
-  .dark & {
-    border-color: hsl(217 33% 22% / 0.9);
-  }
-}
-
-@utility shadow-slate-900/10 {
-  .dark & {
-    --tw-shadow-color: rgb(0 0 0 / 0.3);
-    --tw-shadow: var(--tw-shadow-colored);
-  }
-}
-
-@utility shadow-emerald-900/5 {
-  .dark & {
-    --tw-shadow-color: rgb(0 0 0 / 0.3);
-    --tw-shadow: var(--tw-shadow-colored);
-  }
-}
-
-@utility shadow-violet-900/5 {
-  .dark & {
-    --tw-shadow-color: rgb(0 0 0 / 0.3);
+  & .shadow-slate-900\/10,
+  & .shadow-emerald-900\/5,
+  & .shadow-violet-900\/5 {
+    --tw-shadow-color: rgb(0 0 0 / 0.28);
     --tw-shadow: var(--tw-shadow-colored);
   }
 }
 
 @utility sr-only {
-  /* 用户体验优化 - 2026-07-30 */
-
-  /* 屏幕阅读器专用（视觉隐藏） */
   @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
   clip: rect(0, 0, 0, 0);
 }
 
 @utility using-keyboard {
-  /* 键盘导航焦点样式 */
   & *:focus {
-    @apply outline-2 outline-offset-2 outline-emerald-500 dark:outline-cyan-400;
+    @apply outline-2 outline-offset-2 outline-emerald-600 dark:outline-teal-400;
   }
 }
 
 @utility touch-manipulation {
-  /* 移动端触摸优化 */
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
 @utility min-touch-target {
-  /* 按钮最小触摸区域（WCAG 2.1 AA 标准：44x44px） */
   @apply min-h-[44px] min-w-[44px];
 }
 
 @utility skeleton-loading {
-  /* 加载动画 */
   background: linear-gradient(
     90deg,
     hsl(var(--muted)) 25%,
@@ -619,119 +206,118 @@
 }
 
 @utility tabular-nums {
-  /* 平滑滚动 */
-
-  /* 减少动画（尊重用户偏好） */
-
-  /* 移动端优化 - 防止横向溢出 */
-
-  /* 数字等宽字体优化 */
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
 }
 
 @utility success-feedback {
-  /* 成功状态动画 */
-  animation: success-bounce 0.3s ease-in-out;
+  animation: success-bounce 0.28s var(--ease-snappy);
 }
 
 @utility error-shake {
-  /* 错误抖动动画 */
-  animation: error-shake 0.4s ease-in-out;
+  animation: error-shake 0.36s var(--ease-snappy);
 }
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
+    --background: 210 28% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 166 76% 34%;
+    --primary: 162 84% 28%;
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 198 100% 95%;
-    --secondary-foreground: 220 43% 16%;
-    --muted: 210 32% 94%;
-    --muted-foreground: 215 16% 43%;
-    --accent: 43 96% 90%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84.2% 60.2%;
+    --secondary: 210 24% 94%;
+    --secondary-foreground: 222 43% 16%;
+    --muted: 210 24% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 160 54% 93%;
+    --accent-foreground: 166 72% 20%;
+    --destructive: 0 78% 54%;
     --destructive-foreground: 210 40% 98%;
-    --border: 213 27% 86%;
-    --input: 213 27% 86%;
-    --ring: 166 76% 34%;
+    --border: 214 22% 88%;
+    --input: 214 22% 86%;
+    --ring: 162 84% 28%;
 
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 222 47% 6%;
+    --background: 222 45% 6%;
     --foreground: 210 40% 98%;
-    --card: 222 42% 10%;
+    --card: 222 40% 10%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 42% 10%;
+    --popover: 222 40% 10%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 172 66% 50%;
+    --primary: 170 68% 48%;
     --primary-foreground: 222 47% 11%;
 
-    --secondary: 217 33% 17%;
+    --secondary: 217 30% 16%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 213 41% 20%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --muted: 217 30% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 175 40% 16%;
+    --accent-foreground: 170 76% 78%;
+    --destructive: 0 62.8% 36%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 18%;
-    --input: 217 33% 18%;
-    --ring: 172 66% 50%;
+    --border: 217 28% 18%;
+    --input: 217 28% 18%;
+    --ring: 170 68% 48%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   ::selection {
-    @apply bg-emerald-200 text-slate-950;
+    @apply bg-emerald-200/80 text-slate-950 dark:bg-teal-400/30 dark:text-white;
   }
 }
 
 @layer utilities {
-  /* 输入框聚焦增强 */
   input:focus,
   textarea:focus,
   select:focus {
-    @apply ring-2 ring-emerald-500 ring-offset-2 dark:ring-cyan-400;
+    @apply ring-2 ring-emerald-600/80 ring-offset-1 dark:ring-teal-400/80;
   }
 
-  /* 禁用状态视觉反馈 */
+  button:not(:disabled):active {
+    transform: scale(0.985);
+  }
+
   button:disabled,
   input:disabled,
   select:disabled,
   textarea:disabled {
     @apply cursor-not-allowed opacity-50;
   }
+
   @keyframes shimmer {
-    0% {
-      background-position: -200% 0;
-    }
-    100% {
-      background-position: 200% 0;
-    }
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
   }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
     }
   }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -741,28 +327,21 @@
       transition-duration: 0.01ms !important;
     }
   }
+
   @media (max-width: 640px) {
     body {
       overflow-x: hidden;
     }
   }
+
   @keyframes success-bounce {
-    0%, 100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.05);
-    }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
   }
+
   @keyframes error-shake {
-    0%, 100% {
-      transform: translateX(0);
-    }
-    25% {
-      transform: translateX(-10px);
-    }
-    75% {
-      transform: translateX(10px);
-    }
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
   }
 }
