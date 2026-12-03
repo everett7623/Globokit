@@ -1,8 +1,8 @@
 // 名称: 桌面导航
-// 描述: 展示桌面端主导航、工具工作台、精选工具与外部入口
+// 描述: 展示桌面端主导航、工具工作台、实操指南、速搜与外部入口（全项禁止折行并按断点分级）
 // 路径: Globokit/components/layout/navigation-desktop.tsx
 // 作者: everettlabs
-// 更新时间: 2026-07-15
+// 更新时间: 2026-12-03
 
 import Link from 'next/link'
 import { BookOpenText, BriefcaseBusiness, ChevronDown, PackageCheck, Search } from 'lucide-react'
@@ -44,11 +44,11 @@ export function DesktopNavigation({
   const isToolPage = pathname.startsWith('/tools/')
 
   return (
-    <nav className="ml-auto hidden min-w-0 items-center gap-2 lg:flex">
+    <nav className="ml-auto hidden items-center gap-1.5 lg:flex">
       <Link
         href="/"
         className={cn(
-          'inline-flex h-10 items-center rounded-md px-3 text-sm font-medium transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-cyan-200',
+          'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-teal-200',
           pathname === '/' ? 'text-slate-950 dark:text-white' : 'text-slate-600 dark:text-slate-300'
         )}
       >
@@ -56,7 +56,7 @@ export function DesktopNavigation({
       </Link>
 
       <div
-        className="relative"
+        className="relative shrink-0"
         onMouseEnter={() => onToolsDropdownOpenChange(true)}
         onMouseLeave={() => onToolsDropdownOpenChange(false)}
       >
@@ -66,13 +66,13 @@ export function DesktopNavigation({
           aria-controls="desktop-tools-menu"
           onClick={() => onToolsDropdownOpenChange(!toolsDropdownOpen)}
           className={cn(
-            'inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-cyan-200',
+            'inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-semibold transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-teal-200',
             isToolPage ? 'text-slate-950 dark:text-white' : 'text-slate-600 dark:text-slate-300'
           )}
         >
-          <BriefcaseBusiness className="h-4 w-4" />
+          <BriefcaseBusiness className="h-4 w-4 shrink-0" />
           工具工作台
-          <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', toolsDropdownOpen && 'rotate-180')} />
+          <ChevronDown className={cn('h-3.5 w-3.5 shrink-0 transition-transform', toolsDropdownOpen && 'rotate-180')} />
         </button>
 
         <DesktopToolsMenu
@@ -92,50 +92,50 @@ export function DesktopNavigation({
       <Link
         href="/guides"
         className={cn(
-          'inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-cyan-200',
+          'inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-teal-200',
           pathname.startsWith('/guides') ? 'text-slate-950 dark:text-white' : 'text-slate-600 dark:text-slate-300'
         )}
       >
-        <BookOpenText className="h-4 w-4" />
+        <BookOpenText className="h-4 w-4 shrink-0" />
         实操指南
       </Link>
 
       <Link
         href="/resources"
         className={cn(
-          'inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-cyan-200',
+          'inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:hover:bg-white/10 dark:hover:text-teal-200',
           pathname === '/resources' ? 'text-slate-950 dark:text-white' : 'text-slate-600 dark:text-slate-300'
         )}
       >
-        <PackageCheck className="h-4 w-4" />
+        <PackageCheck className="h-4 w-4 shrink-0" />
         业务资源
       </Link>
 
-      <div className="mx-2 h-5 w-px bg-slate-200 dark:bg-white/10" />
+      <div className="mx-1.5 hidden h-4 w-px shrink-0 bg-slate-200 dark:bg-white/10 2xl:block" />
 
-      {NAV_FEATURED_TOOLS.slice(0, 3).map((tool) => (
+      {NAV_FEATURED_TOOLS.slice(0, 2).map((tool) => (
         <Link
           key={tool.id}
           href={tool.href}
           className={cn(
-            'hidden h-10 items-center rounded-md px-3 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-cyan-200 xl:inline-flex',
-            pathname === tool.href && 'bg-emerald-50 text-emerald-700 dark:bg-cyan-300/10 dark:text-cyan-200'
+            'hidden h-9 shrink-0 items-center whitespace-nowrap rounded-md px-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-900/4 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-teal-200 2xl:inline-flex',
+            pathname === tool.href && 'bg-emerald-50 text-emerald-700 dark:bg-teal-400/10 dark:text-teal-200'
           )}
         >
           {tool.shortTitle}
         </Link>
       ))}
 
-      <div className="ml-2 flex items-center gap-2">
+      <div className="ml-2 flex shrink-0 items-center gap-2">
         <button
           type="button"
           onClick={onOpenCommand}
           aria-label="打开全局工具速搜（Ctrl+K）"
-          className="inline-flex h-10 items-center gap-2 rounded-md border border-slate-200/80 bg-white/75 px-3 text-sm text-slate-600 shadow-xs shadow-slate-900/3 transition-colors hover:border-emerald-300 hover:text-emerald-700 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-cyan-300/60 dark:hover:text-cyan-200"
+          className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-slate-200/90 bg-slate-50/80 px-3 text-sm text-slate-600 transition-colors hover:border-emerald-300 hover:bg-white hover:text-emerald-700 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-teal-400/50 dark:hover:text-teal-200"
         >
-          <Search className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden 2xl:inline">速搜工具</span>
-          <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-sans text-[11px] text-slate-500 dark:border-white/15 dark:bg-white/5 dark:text-slate-400">
+          <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="hidden xl:inline">速搜工具</span>
+          <kbd className="whitespace-nowrap rounded border border-slate-200 bg-white px-1.5 py-0.5 font-sans text-[11px] leading-none text-slate-500 dark:border-white/15 dark:bg-white/5 dark:text-slate-400">
             Ctrl K
           </kbd>
         </button>
@@ -147,9 +147,9 @@ export function DesktopNavigation({
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-md border border-slate-200/80 bg-white/70 px-3 text-sm font-medium text-slate-700 shadow-xs shadow-slate-900/3 transition-all hover:border-emerald-300 hover:text-emerald-700 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-cyan-300/60 dark:hover:text-cyan-200"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-200/90 bg-white px-3 text-sm font-medium text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-teal-200"
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-4 w-4 shrink-0" />
               {link.label}
             </Link>
           )
