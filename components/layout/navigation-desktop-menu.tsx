@@ -40,7 +40,7 @@ export function DesktopToolsMenu({
     <div
       id="desktop-tools-menu"
       className={cn(
-        'fixed left-1/2 top-[72px] z-50 w-[min(1200px,calc(100vw-2rem))] overflow-hidden rounded-lg border border-white/70 bg-white/95 shadow-2xl shadow-slate-900/10 backdrop-blur-xl transition-all dark:border-white/10 dark:bg-slate-950/95 dark:shadow-black/40',
+        'fixed left-1/2 top-[72px] z-50 w-[min(1200px,calc(100vw-2rem))] overflow-hidden rounded-lg border border-slate-200/90 bg-white shadow-xl shadow-slate-900/8 transition-all dark:border-white/10 dark:bg-slate-950 dark:shadow-black/40',
         open
           ? 'visible -translate-x-1/2 translate-y-0 opacity-100'
           : 'invisible -translate-x-1/2 -translate-y-2 opacity-0'

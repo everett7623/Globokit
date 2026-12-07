@@ -1,13 +1,15 @@
 // 名称: 出口货物保险费计算器
-// 描述: 按 FOB/CFR/CIF 口径换算 CIF 与投保金额，拆分基础险与战争险保费
+// 描述: 按 FOB/CFR/CIF 口径换算 CIF 与投保金额，拆分基础险与战争险保费，支持一键分享链接还原
 // 路径: Globokit/app/tools/cargo-insurance-calculator/page.tsx
 // 作者: everettlabs
-// 更新时间: 2026-09-30
+// 更新时间: 2026-12-07
 
 'use client'
 
-import { useMemo, useState } from 'react'
+import { Suspense, useMemo, useState } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { EnhancedAlert } from '@/components/ui/enhanced-alert'
 import {
   DEFAULT_CARGO_INSURANCE_INPUTS,
@@ -16,19 +18,28 @@ import {
   type CargoInsuranceInputs,
   type InsurancePresetId,
 } from '@/lib/tools/cargo-insurance-calculator'
+import { buildShareUrl, decodeShareQuery, type ShareSchema } from '@/lib/tools/share-state'
 import { CargoInsuranceForm, type InsuranceFormState, type InsuranceNumericField } from './cargo-insurance-form'
 import { CargoInsuranceResult } from './cargo-insurance-result'
 
-function createInitialForm(): InsuranceFormState {
-  return {
-    priceBasis: DEFAULT_CARGO_INSURANCE_INPUTS.priceBasis,
-    currency: DEFAULT_CARGO_INSURANCE_INPUTS.currency,
-    amount: String(DEFAULT_CARGO_INSURANCE_INPUTS.amount),
-    freightAmount: String(DEFAULT_CARGO_INSURANCE_INPUTS.freightAmount),
-    markupPercent: String(DEFAULT_CARGO_INSURANCE_INPUTS.markupPercent),
-    premiumRatePercent: String(DEFAULT_CARGO_INSURANCE_INPUTS.premiumRatePercent),
-    warRiskRatePercent: String(DEFAULT_CARGO_INSURANCE_INPUTS.warRiskRatePercent),
-  }
+const INITIAL_FORM: InsuranceFormState = {
+  priceBasis: DEFAULT_CARGO_INSURANCE_INPUTS.priceBasis,
+  currency: DEFAULT_CARGO_INSURANCE_INPUTS.currency,
+  amount: String(DEFAULT_CARGO_INSURANCE_INPUTS.amount),
+  freightAmount: String(DEFAULT_CARGO_INSURANCE_INPUTS.freightAmount),
+  markupPercent: String(DEFAULT_CARGO_INSURANCE_INPUTS.markupPercent),
+  premiumRatePercent: String(DEFAULT_CARGO_INSURANCE_INPUTS.premiumRatePercent),
+  warRiskRatePercent: String(DEFAULT_CARGO_INSURANCE_INPUTS.warRiskRatePercent),
+}
+
+const INSURANCE_SHARE_SCHEMA: ShareSchema<InsuranceFormState> = {
+  priceBasis: { param: 'b', kind: 'enum', allowedValues: ['FOB', 'CFR', 'CIF'] as const },
+  currency: { param: 'cur', kind: 'enum', allowedValues: ['USD', 'EUR', 'GBP', 'CNY', 'JPY', 'AUD'] as const },
+  amount: { param: 'amt', kind: 'number-string' },
+  freightAmount: { param: 'frt', kind: 'number-string' },
+  markupPercent: { param: 'mk', kind: 'number-string' },
+  premiumRatePercent: { param: 'pr', kind: 'number-string' },
+  warRiskRatePercent: { param: 'wr', kind: 'number-string' },
 }
 
 function toNumber(value: string): number {
@@ -48,8 +59,12 @@ function toInputs(form: InsuranceFormState): CargoInsuranceInputs {
   }
 }
 
-export default function CargoInsuranceCalculatorPage() {
-  const [form, setForm] = useState<InsuranceFormState>(createInitialForm)
+function CargoInsuranceCalculatorContent() {
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const [initialDecoded] = useState(() => decodeShareQuery(searchParams, INITIAL_FORM, INSURANCE_SHARE_SCHEMA))
+  const [form, setForm] = useState<InsuranceFormState>(initialDecoded.state)
+  const [fromShare, setFromShare] = useState(initialDecoded.hasSharedParams)
 
   const calculation = useMemo(() => {
     try {
@@ -72,6 +87,8 @@ export default function CargoInsuranceCalculatorPage() {
     ].join('\n')
   }, [calculation])
 
+  const reset = () => { setForm(INITIAL_FORM); setFromShare(false) }
+  const getShareUrl = () => buildShareUrl(pathname, form, INITIAL_FORM, INSURANCE_SHARE_SCHEMA)
   const updateNumeric = (field: InsuranceNumericField, value: string) => setForm((current) => ({ ...current, [field]: value }))
   const applyPreset = (presetId: InsurancePresetId) => setForm((current) => {
     const preset = createInsuranceInputsFromPreset(presetId, current.currency)
@@ -88,12 +105,15 @@ export default function CargoInsuranceCalculatorPage() {
 
   return (
     <MobileFriendlyWrapper>
-      <div className="mb-8">
-        <h1 className="mb-2 text-3xl font-bold">出口货物保险费计算器</h1>
-        <p className="text-muted-foreground">输入 FOB/CFR/CIF 货值、海运费与费率，自动换算 CIF 与投保金额，拆分基础险和战争险保费，附 ICC 条款速查。</p>
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="mb-2 text-3xl font-bold">出口货物保险费计算器</h1>
+          <p className="text-muted-foreground">输入 FOB/CFR/CIF 货值、海运费与费率，自动换算 CIF 与投保金额，拆分基础险和战争险保费，附 ICC 条款速查。</p>
+        </div>
+        <ShareLinkButton getShareUrl={getShareUrl} size="sm" className="shrink-0" />
       </div>
-
-      {calculation.error && <EnhancedAlert type="error" title="计算错误" message={calculation.error} action={{ label: '重置', onClick: () => setForm(createInitialForm()) }} className="mb-6" />}
+      {fromShare && <SharedParamsBanner onReset={reset} />}
+      {calculation.error && <EnhancedAlert type="error" title="计算错误" message={calculation.error} action={{ label: '重置', onClick: reset }} className="mb-6" />}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(360px,1.15fr)]">
         <CargoInsuranceForm
@@ -102,12 +122,20 @@ export default function CargoInsuranceCalculatorPage() {
           onBasisChange={(basis) => setForm((current) => ({ ...current, priceBasis: basis }))}
           onCurrencyChange={(currency) => setForm((current) => ({ ...current, currency }))}
           onApplyPreset={applyPreset}
-          onReset={() => setForm(createInitialForm())}
+          onReset={reset}
         />
         {calculation.result
           ? <CargoInsuranceResult result={calculation.result} summaryText={summaryText} />
           : <div className="rounded-md border border-dashed p-8 text-center text-sm text-muted-foreground">修正参数后查看保费测算</div>}
       </div>
     </MobileFriendlyWrapper>
+  )
+}
+
+export default function CargoInsuranceCalculatorPage() {
+  return (
+    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载货物保险费计算器…</div>}>
+      <CargoInsuranceCalculatorContent />
+    </Suspense>
   )
 }

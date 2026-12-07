@@ -6,7 +6,7 @@
 
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { CompanyProfileBar } from '@/components/tools/company-profile-bar'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
 import { EnhancedAlert } from '@/components/ui/enhanced-alert'
@@ -20,6 +20,26 @@ import { PackingListForm, type PackingFormState, type PackingLineFormState } fro
 import { PackingListPreview } from './packing-list-preview'
 
 const DRAFT_KEY = 'globokit-packing-draft'
+const DRAFT_CHANGE_EVENT = 'globokit-packing-draft-change'
+
+function readHasPackingDraft(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return Boolean(window.localStorage.getItem(DRAFT_KEY))
+  } catch {
+    return false
+  }
+}
+
+function subscribePackingDraft(listener: () => void): () => void {
+  if (typeof window === 'undefined') return () => {}
+  window.addEventListener(DRAFT_CHANGE_EVENT, listener)
+  window.addEventListener('storage', listener)
+  return () => {
+    window.removeEventListener(DRAFT_CHANGE_EVENT, listener)
+    window.removeEventListener('storage', listener)
+  }
+}
 
 interface DraftPayload {
   savedAt: string
@@ -65,7 +85,7 @@ function toLines(form: PackingFormState) {
 
 export default function PackingListGeneratorPage() {
   const [form, setForm] = useState<PackingFormState>(createInitialForm)
-  const [hasDraft, setHasDraft] = useState(false)
+  const hasDraft = useSyncExternalStore(subscribePackingDraft, readHasPackingDraft, () => false)
 
   const initialSnapshot = useRef(JSON.stringify(createInitialForm()))
 
@@ -76,7 +96,7 @@ export default function PackingListGeneratorPage() {
       try {
         const payload: DraftPayload = { savedAt: new Date().toISOString(), form }
         window.localStorage.setItem(DRAFT_KEY, JSON.stringify(payload))
-        setHasDraft(true)
+        window.dispatchEvent(new Event(DRAFT_CHANGE_EVENT))
       } catch {
         // 隐私模式下写入失败时静默跳过
       }
@@ -108,16 +128,13 @@ export default function PackingListGeneratorPage() {
   const restoreDraft = () => {
     try {
       const raw = window.localStorage.getItem(DRAFT_KEY)
-      if (!raw) {
-        setHasDraft(false)
-        return
-      }
+      if (!raw) return
       const payload = JSON.parse(raw) as DraftPayload
       if (payload.form && Array.isArray(payload.form.lines)) {
         setForm(payload.form)
       }
     } catch {
-      setHasDraft(false)
+      // 忽略损坏的草稿
     }
   }
 

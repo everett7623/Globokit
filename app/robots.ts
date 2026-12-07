@@ -14,6 +14,7 @@ const AI_SEARCH_BOTS = [
   'Claude-SearchBot',
   'PerplexityBot',
   'Google-Extended',
+  'Applebot-Extended',
 ]
 
 export default function robots(): MetadataRoute.Robots {

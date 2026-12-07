@@ -107,6 +107,13 @@ export const internationalHolidays = observanceData.internationalHolidays as unk
 
 // 宗教节日（2025年具体日期）
 export const religiousHolidays2025 = observanceData.religiousHolidays2025 as unknown as Holiday[]
+export const religiousHolidays2027 = (observanceData.religiousHolidays2027 ?? []) as unknown as Holiday[]
+
+export function getReligiousHolidaysByYear(year: number): Holiday[] {
+  if (year === 2025) return religiousHolidays2025
+  if (year === 2027) return religiousHolidays2027
+  return []
+}
 
 // 节假日对外贸的影响说明
 export const impactDescriptions = observanceData.impactDescriptions as Record<Holiday['impact'], string>
@@ -185,8 +192,8 @@ export function getUpcomingHolidays(daysAhead: number = 30, referenceDate: Date 
   })
   
   // 添加重要宗教节日
-  if (currentYear === 2025) {
-    religiousHolidays2025.forEach(holiday => {
+  years.forEach((year) => {
+    getReligiousHolidaysByYear(year).forEach((holiday) => {
       const daysUntil = getDaysUntil(holiday.date)
       
       if (daysUntil > 0 && daysUntil <= daysAhead && holiday.impact === 'high') {
@@ -198,8 +205,8 @@ export function getUpcomingHolidays(daysAhead: number = 30, referenceDate: Date 
         })
       }
     })
-  }
-  
+  })
+
   return upcoming.sort((a, b) => a.daysUntil - b.daysUntil)
 }
 

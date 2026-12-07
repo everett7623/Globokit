@@ -13,7 +13,7 @@ export interface ShareFieldRule<TValue = string | boolean> {
   maxLength?: number
 }
 
-export type ShareSchema<TState extends Record<string, string | boolean>> = {
+export type ShareSchema<TState extends object> = {
   [K in keyof TState]: ShareFieldRule<TState[K]>
 }
 
@@ -30,7 +30,7 @@ function sanitizeNumberString(raw: string, maxLength: number): string | null {
   return NUMBER_STRING_PATTERN.test(trimmed) ? trimmed : null
 }
 
-export function encodeShareQuery<TState extends Record<string, string | boolean>>(
+export function encodeShareQuery<TState extends object>(
   state: TState,
   defaults: TState,
   schema: ShareSchema<TState>
@@ -56,7 +56,7 @@ export function encodeShareQuery<TState extends Record<string, string | boolean>
   return params.toString()
 }
 
-export function decodeShareQuery<TState extends Record<string, string | boolean>>(
+export function decodeShareQuery<TState extends object>(
   searchParams: { get: (name: string) => string | null },
   defaults: TState,
   schema: ShareSchema<TState>
@@ -100,7 +100,7 @@ export function decodeShareQuery<TState extends Record<string, string | boolean>
   return { state: next, hasSharedParams }
 }
 
-export function buildShareUrl<TState extends Record<string, string | boolean>>(
+export function buildShareUrl<TState extends object>(
   pathname: string,
   state: TState,
   defaults: TState,

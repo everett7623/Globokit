@@ -5,6 +5,7 @@
 // 更新时间: 2026-11-25
 
 import { TRADE_GUIDES } from '@/lib/guides'
+import { EN_TOP_TOOLS } from '@/lib/i18n/en-tools'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 import { TOOL_REGISTRY, getActiveCategories, getToolsByCategory } from '@/lib/tools/registry'
 
@@ -36,6 +37,11 @@ function buildLlmsFullTxt(): string {
     lines.push(`- 摘要: ${guide.summary}`)
     lines.push(`- 核心要点: ${guide.keyTakeaways.join('；')}`)
     lines.push(`- 更新日期: ${guide.updatedAt}`)
+  }
+
+  lines.push('', `## English Edition Top ${EN_TOP_TOOLS.length} Tools (${SITE_URL}/en)`)
+  for (const enTool of EN_TOP_TOOLS) {
+    lines.push(`- [${enTool.title}](${SITE_URL}/en/tools/${enTool.slug}): ${enTool.description}`)
   }
 
   for (const category of categories) {
