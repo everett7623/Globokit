@@ -14,3 +14,6 @@ build
 tmp-*
 # 真实浏览器验证产物（截图与报告）
 .web-verify/
+# 本地月度体检报告与 GSC 导出数据（不提交至公开仓库）
+reports/
+.local-gsc/
