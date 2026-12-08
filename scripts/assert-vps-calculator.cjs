@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const { loadTypescriptModule } = require('./load-typescript-module.cjs')
 
 const {
+  EXCHANGE_RATE_URLS,
   FALLBACK_EXCHANGE_RATES,
   SUPPORTED_CURRENCIES,
   calculateVPSValue,
@@ -38,6 +39,15 @@ async function main() {
   const staleCache = await fetchExchangeRates(async () => ({ ok: false, json: async () => ({}) }), 4_000_000)
   equal(staleCache.source, 'cache', '实时请求失败后应优先保留历史缓存')
   equal(staleCache.stale, true, '历史缓存应标记过期')
+
+  const requested = []
+  const backup = await fetchExchangeRates(async (input) => {
+    requested.push(input)
+    if (input === EXCHANGE_RATE_URLS[0]) throw new Error('主接口不可用')
+    return { ok: true, json: async () => ({ result: 'success', rates: liveRates }) }
+  }, 8_000_000)
+  equal(backup.source, 'live', '主接口失败时应使用备用接口的实时汇率')
+  equal(requested.join(','), EXCHANGE_RATE_URLS.join(','), '应先请求主接口再请求备用接口')
 
   const result = calculateVPSValue('2026-01-01', 12, 120, 'CNY', -1, 'total', { CNY: 1 }, '2026-07-01')
   equal(result.totalDays, 365, '一年周期应按实际日历天数计算')

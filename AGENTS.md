@@ -16,7 +16,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - **定位**：面向外贸与跨境贸易从业者的纯前端免费在线工具平台（`https://globokit.com`），收录 53+ 工具与 171 国外贸档案页。
 - **技术栈**：Next.js 16（App Router + Turbopack）、React 19、TypeScript 严格模式、Tailwind CSS v4（CSS-first `@theme` 于 `app/globals.css`，无 `tailwind.config.ts`）、Radix UI / Shadcn UI、ESLint 10（Flat Config）。
-- **隐私红线**：纯前端浏览器本地运算，无后端数据库与账号体系；除汇率公开接口（`open.er-api.com`）与匿名 GA4 统计外，严禁上传用户输入。新增任何 `localStorage` 键时，必须同步更新 `app/privacy/page.tsx` 的存储清单。
+- **隐私红线**：纯前端浏览器本地运算，无后端数据库与账号体系；除汇率公开接口（`open.er-api.com`，备用 `allratestoday.com`）与匿名 GA4 统计外，严禁上传用户输入。新增任何 `localStorage` 键时，必须同步更新 `app/privacy/page.tsx` 的存储清单。
 
 ## 核心架构铁律
 

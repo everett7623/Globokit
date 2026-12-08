@@ -24,7 +24,7 @@ function buildLlmsFullTxt(): string {
     '',
     '- 免费与开放: 全部工具免费、免注册、无次数限制，基于 Next.js 开源（GPL-3.0）。',
     '- 数据安全: 纯前端本地计算，报价、发票、装箱单与客户明细不上传任何服务器。',
-    '- 离线友好: 除实时汇率接口（open.er-api.com，失败自动回退内置参考汇率）外，其余工具离线可用。',
+    '- 离线友好: 除实时汇率接口（open.er-api.com，备用 allratestoday.com，均失败自动回退内置参考汇率）外，其余工具离线可用。',
     `- 精简索引: ${SITE_URL}/llms.txt`,
     `- 站点地图: ${SITE_URL}/sitemap.xml`,
   ]

@@ -2,8 +2,8 @@
 // 描述: 计算服务器剩余使用时间的折算价值及汇率转换
 // 路径: Globokit/lib/tools/vps-calculator.ts
 // 作者: everettlabs
-// 更新时间: 2026-03-16
-// 更新内容: 续费周期添加默认十年
+// 更新时间: 2026-12-08
+// 更新内容: 汇率主接口失败时尝试同格式的备用接口
 
 export interface CalculationResult {
   purchasePriceCNY: number
@@ -72,6 +72,12 @@ type ExchangeRateFetcher = (
 let exchangeRatesCache: ExchangeRateCache | null = null
 const CACHE_DURATION_MS = 3_600_000
 
+// 汇率接口按顺序尝试：主接口失败时改用同格式的备用接口（欧洲央行参考汇率，覆盖全部支持币种）
+export const EXCHANGE_RATE_URLS = [
+  'https://open.er-api.com/v6/latest/CNY',
+  'https://allratestoday.com/api/open/latest/CNY',
+]
+
 function normalizeExchangeRates(data: unknown): Record<string, number> | null {
   if (!data || typeof data !== 'object' || !('rates' in data)) return null
   const rawRates = (data as { rates?: unknown }).rates
@@ -100,24 +106,28 @@ export async function fetchExchangeRates(
     return { rates: exchangeRatesCache.rates, source: 'cache', fetchedAt: exchangeRatesCache.fetchedAt, stale: false }
   }
 
-  try {
-    const res = await fetcher('https://open.er-api.com/v6/latest/CNY', {
-      signal: AbortSignal.timeout(8_000),
-    })
-    if (!res.ok) throw new Error('汇率服务响应异常')
-    const data = await res.json()
-    const rates = normalizeExchangeRates(data)
-    if (!rates) throw new Error('汇率数据格式异常')
+  for (const url of EXCHANGE_RATE_URLS) {
+    try {
+      const res = await fetcher(url, {
+        signal: AbortSignal.timeout(8_000),
+      })
+      if (!res.ok) throw new Error('汇率服务响应异常')
+      const data = await res.json()
+      const rates = normalizeExchangeRates(data)
+      if (!rates) throw new Error('汇率数据格式异常')
 
-    const fetchedAt = new Date(now).toISOString()
-    exchangeRatesCache = { rates, fetchedAt, fetchedAtMs: now }
-    return { rates, source: 'live', fetchedAt, stale: false }
-  } catch {
-    if (exchangeRatesCache) {
-      return { rates: exchangeRatesCache.rates, source: 'cache', fetchedAt: exchangeRatesCache.fetchedAt, stale: true }
+      const fetchedAt = new Date(now).toISOString()
+      exchangeRatesCache = { rates, fetchedAt, fetchedAtMs: now }
+      return { rates, source: 'live', fetchedAt, stale: false }
+    } catch {
+      // 尝试下一个汇率接口
     }
-    return { rates: { ...FALLBACK_EXCHANGE_RATES }, source: 'fallback', fetchedAt: null, stale: true }
   }
+
+  if (exchangeRatesCache) {
+    return { rates: exchangeRatesCache.rates, source: 'cache', fetchedAt: exchangeRatesCache.fetchedAt, stale: true }
+  }
+  return { rates: { ...FALLBACK_EXCHANGE_RATES }, source: 'fallback', fetchedAt: null, stale: true }
 }
 
 export function formatCurrency(amount: number): string {

@@ -83,7 +83,7 @@ const FAQS: Array<{ question: string; answer: string; href?: string; hrefLabel?:
   },
   {
     question: '汇率数据从哪来？可以离线使用吗？',
-    answer: '多币种换算器与 VPS 计算器的汇率来自 open.er-api.com 公开接口（每小时更新），获取失败会自动降级为内置参考汇率并明确标注。除汇率外的所有工具完全离线可用。',
+    answer: '多币种换算器与 VPS 计算器的汇率来自 open.er-api.com 公开接口（每小时更新），不可用时改用备用接口 allratestoday.com，都获取失败会自动降级为内置参考汇率并明确标注。除汇率外的所有工具完全离线可用。',
     href: '/tools/currency-converter',
     hrefLabel: '打开多币种换算器',
   },
