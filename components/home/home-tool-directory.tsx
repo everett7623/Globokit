@@ -190,7 +190,7 @@ export function HomeToolDirectory() {
 
 function CategorySection({ category, tools: categoryTools, pinnedSet, wide = false }: { category: ToolCategory; tools: ToolMeta[]; pinnedSet: Set<string>; wide?: boolean }) {
   return (
-    <div className={cn('rounded-lg border border-white/70 bg-white/80 p-4 shadow-lg shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60', wide && 'md:col-span-2 xl:col-span-3')}>
+    <div className={cn('workstation-card p-4', wide && 'md:col-span-2 xl:col-span-3')}>
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-sm font-semibold text-slate-950 dark:text-white">{category}</h3>
         <span className="text-xs text-slate-400">{categoryTools.length}</span>
@@ -207,7 +207,7 @@ function CategorySection({ category, tools: categoryTools, pinnedSet, wide = fal
             <div key={tool.id} className="group relative">
               <Link
                 href={tool.href}
-                className="flex gap-3 rounded-md border border-slate-200/80 bg-white/80 p-3 pr-9 transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50/70 hover:shadow-md hover:shadow-emerald-900/[0.05] dark:border-white/10 dark:bg-white/3 dark:hover:border-cyan-300/50 dark:hover:bg-cyan-300/10"
+                className="flex gap-3 rounded-md border border-slate-200/80 bg-white p-3 pr-9 transition-colors hover:border-emerald-300 hover:bg-emerald-50/70 dark:border-white/10 dark:bg-white/3 dark:hover:border-cyan-300/50 dark:hover:bg-cyan-300/10"
               >
                 <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-md', tool.bgColor, tool.color)}>
                   <Icon className="h-5 w-5" />

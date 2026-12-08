@@ -11,6 +11,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { Info, TrendingDown } from 'lucide-react'
 import { EnhancedCopyButton } from '@/components/tools/enhanced-copy-button'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ToolSuspenseFallback } from '@/components/tools/tool-suspense-fallback'
 import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { EnhancedAlert } from '@/components/ui/enhanced-alert'
@@ -142,7 +143,7 @@ function LcDiscountCalculatorContent() {
 
 export default function LcDiscountCalculatorPage() {
   return (
-    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载信用证贴现计算器…</div>}>
+    <Suspense fallback={<ToolSuspenseFallback label="正在加载信用证贴现计算器…" />}>
       <LcDiscountCalculatorContent />
     </Suspense>
   )

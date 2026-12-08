@@ -18,6 +18,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Calculator, Info, Percent, ReceiptText, RotateCcw, TrendingUp, Wallet } from 'lucide-react'
 import { EnhancedCopyButton } from '@/components/tools/enhanced-copy-button'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ToolSuspenseFallback } from '@/components/tools/tool-suspense-fallback'
 import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { calculateExportTaxRebate, DEFAULT_EXPORT_TAX_REBATE_INPUTS, ExportTaxRebateInputs, PurchaseTaxMode } from '@/lib/tools/export-tax-rebate-calculator'
 import { buildShareUrl, decodeShareQuery, type ShareSchema } from '@/lib/tools/share-state'
@@ -118,7 +119,7 @@ function ExportTaxRebateCalculatorContent() {
 
 export default function ExportTaxRebateCalculatorPage() {
   return (
-    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载出口退税计算器…</div>}>
+    <Suspense fallback={<ToolSuspenseFallback label="正在加载出口退税计算器…" />}>
       <ExportTaxRebateCalculatorContent />
     </Suspense>
   )

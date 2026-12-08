@@ -70,14 +70,14 @@ export default function AboutPage() {
       </header>
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-white/70 bg-white/80 p-5 shadow-lg shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60">
+        <div className="workstation-card p-5">
           <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-cyan-300" />
           <h2 className="mt-3 text-lg font-semibold text-slate-950 dark:text-white">数据留在你的浏览器</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
             全站采用纯前端架构，报价、装柜、佣金等所有计算都在浏览器本地完成，没有后端服务器、没有账号体系，输入的数据不会被上传或存储。
           </p>
         </div>
-        <div className="rounded-lg border border-white/70 bg-white/80 p-5 shadow-lg shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60">
+        <div className="workstation-card p-5">
           <Zap className="h-6 w-6 text-amber-600 dark:text-amber-300" />
           <h2 className="mt-3 text-lg font-semibold text-slate-950 dark:text-white">围绕真实业务流设计</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
@@ -98,7 +98,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="rounded-lg border border-white/70 bg-white/80 p-5 shadow-lg shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60">
+      <section className="workstation-card p-5">
         <h2 className="text-lg font-semibold text-slate-950 dark:text-white">开源与反馈</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
           本项目以 GPL-3.0 协议开源，基于 Next.js 构建，托管于 Vercel。发现计算错误、缺少想要的工具，或想参与贡献，欢迎在 GitHub 提 Issue。

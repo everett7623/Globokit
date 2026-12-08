@@ -47,7 +47,7 @@ export function MobileNavigation({
           type="button"
           onClick={onOpenCommand}
           aria-label="搜索外贸工具"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200/80 bg-white/80 text-slate-700 shadow-xs shadow-slate-900/3 transition-colors hover:text-emerald-700 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-200"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200/80 bg-white/80 text-slate-700 shadow-xs shadow-slate-900/3 transition-colors hover:text-emerald-700 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-200"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -58,7 +58,7 @@ export function MobileNavigation({
           aria-expanded={open}
           aria-controls="mobile-tools-menu"
           aria-label={open ? '关闭导航菜单' : '打开导航菜单'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200/80 bg-white/80 text-slate-700 shadow-xs shadow-slate-900/3 transition-colors hover:text-emerald-700 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-200"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200/80 bg-white/80 text-slate-700 shadow-xs shadow-slate-900/3 transition-colors hover:text-emerald-700 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-200"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

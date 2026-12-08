@@ -123,8 +123,8 @@ export default function PaymentRiskGuidePage() {
 
 function StatCard({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-lg border border-white/70 bg-white/80 p-4 shadow-lg shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60">
-      <p className="text-2xl font-semibold text-slate-950 dark:text-white">{value}</p>
+    <div className="workstation-card p-4">
+      <p className="text-2xl font-semibold tabular-nums text-slate-950 dark:text-white">{value}</p>
       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{label}{note ? ` · ${note}` : ''}</p>
     </div>
   )

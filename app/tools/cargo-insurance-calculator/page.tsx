@@ -9,6 +9,7 @@
 import { Suspense, useMemo, useState } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ToolSuspenseFallback } from '@/components/tools/tool-suspense-fallback'
 import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { EnhancedAlert } from '@/components/ui/enhanced-alert'
 import {
@@ -134,7 +135,7 @@ function CargoInsuranceCalculatorContent() {
 
 export default function CargoInsuranceCalculatorPage() {
   return (
-    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载货物保险费计算器…</div>}>
+    <Suspense fallback={<ToolSuspenseFallback label="正在加载货物保险费计算器…" />}>
       <CargoInsuranceCalculatorContent />
     </Suspense>
   )

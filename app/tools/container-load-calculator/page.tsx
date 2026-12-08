@@ -13,6 +13,7 @@ import { INITIAL_FORM, formatNumber, toNumber, type FormState, type NumericField
 import { ContainerLoadResults, ContainerLoadStats } from './container-load-results'
 import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ToolSuspenseFallback } from '@/components/tools/tool-suspense-fallback'
 import { calculateContainerLoad, type ContainerType } from '@/lib/tools/container-load-calculator'
 import { buildShareUrl, decodeShareQuery, type ShareSchema } from '@/lib/tools/share-state'
 
@@ -96,7 +97,7 @@ function ContainerLoadCalculatorContent() {
 
 export default function ContainerLoadCalculatorPage() {
   return (
-    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载装柜计算器…</div>}>
+    <Suspense fallback={<ToolSuspenseFallback label="正在加载装柜计算器…" />}>
       <ContainerLoadCalculatorContent />
     </Suspense>
   )
