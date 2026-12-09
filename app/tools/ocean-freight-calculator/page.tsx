@@ -13,6 +13,7 @@ import { INITIAL_FORM, formatCny, formatNumber, toNumber, type FormState, type N
 import { OceanFreightResults, OceanFreightStats } from './ocean-freight-results'
 import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ToolSuspenseFallback } from '@/components/tools/tool-suspense-fallback'
 import { calculateOceanFreight, type OceanFreightInputs, type OceanFreightMode } from '@/lib/tools/ocean-freight-calculator'
 import { buildShareUrl, decodeShareQuery, type ShareSchema } from '@/lib/tools/share-state'
 
@@ -81,7 +82,7 @@ function OceanFreightCalculatorContent() {
 
 export default function OceanFreightCalculatorPage() {
   return (
-    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载海运费用计算器…</div>}>
+    <Suspense fallback={<ToolSuspenseFallback label="正在加载海运费用计算器…" />}>
       <OceanFreightCalculatorContent />
     </Suspense>
   )

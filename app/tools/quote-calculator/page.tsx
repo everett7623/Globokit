@@ -14,6 +14,7 @@ import { QuoteResults, QuoteStats } from './quote-results'
 import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { EnhancedAlert } from '@/components/ui/enhanced-alert'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ToolSuspenseFallback } from '@/components/tools/tool-suspense-fallback'
 import { calculateQuote, QUOTE_TERM_OPTIONS, type QuoteInputs, type QuoteMode, type QuoteTerm } from '@/lib/tools/quote-calculator'
 import { buildShareUrl, decodeShareQuery, type ShareSchema } from '@/lib/tools/share-state'
 
@@ -99,7 +100,7 @@ function QuoteCalculatorContent() {
 
 export default function QuoteCalculatorPage() {
   return (
-    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载报价计算器…</div>}>
+    <Suspense fallback={<ToolSuspenseFallback label="正在加载报价计算器…" />}>
       <QuoteCalculatorContent />
     </Suspense>
   )

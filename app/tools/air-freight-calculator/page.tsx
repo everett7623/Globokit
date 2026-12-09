@@ -13,6 +13,7 @@ import { INITIAL_FORM, formatMoney, formatNumber, toNumber, type DivisorChoice, 
 import { AirFreightResults, AirFreightStats } from './air-freight-results'
 import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ToolSuspenseFallback } from '@/components/tools/tool-suspense-fallback'
 import { AIR_FREIGHT_DIVISORS, calculateAirFreight } from '@/lib/tools/air-freight-calculator'
 import { buildShareUrl, decodeShareQuery, type ShareSchema } from '@/lib/tools/share-state'
 
@@ -87,7 +88,7 @@ function AirFreightCalculatorContent() {
 
 export default function AirFreightCalculatorPage() {
   return (
-    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载空运计费重计算器…</div>}>
+    <Suspense fallback={<ToolSuspenseFallback label="正在加载空运计费重计算器…" />}>
       <AirFreightCalculatorContent />
     </Suspense>
   )

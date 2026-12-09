@@ -13,6 +13,7 @@ import { CURRENCY_OPTIONS, INITIAL_FORM, buildSummary, toNumber, type FormState,
 import { ImportCostResults, ImportCostStats } from './import-cost-results'
 import { ShareLinkButton, SharedParamsBanner } from '@/components/tools/share-link-button'
 import { MobileFriendlyWrapper } from '@/components/tools/mobile-friendly-wrapper'
+import { ToolSuspenseFallback } from '@/components/tools/tool-suspense-fallback'
 import { calculateImportLandedCost, type ImportCurrency, type ImportLandedCostInputs } from '@/lib/tools/import-landed-cost-calculator'
 import { buildShareUrl, decodeShareQuery, type ShareSchema } from '@/lib/tools/share-state'
 
@@ -83,7 +84,7 @@ function ImportLandedCostCalculatorContent() {
 
 export default function ImportLandedCostCalculatorPage() {
   return (
-    <Suspense fallback={<div className="py-10 text-sm text-muted-foreground">正在加载到岸成本计算器…</div>}>
+    <Suspense fallback={<ToolSuspenseFallback label="正在加载到岸成本计算器…" />}>
       <ImportLandedCostCalculatorContent />
     </Suspense>
   )

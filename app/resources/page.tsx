@@ -66,8 +66,8 @@ export default function ResourcesPage() {
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => (
-          <div key={item.label} className="rounded-lg border border-white/70 bg-white/80 p-5 shadow-lg shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60">
-            <p className="text-3xl font-semibold text-slate-950 dark:text-white">{item.value}</p>
+          <div key={item.label} className="workstation-card p-5">
+            <p className="text-3xl font-semibold tabular-nums text-slate-950 dark:text-white">{item.value}</p>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{item.label}</p>
           </div>
         ))}
@@ -75,7 +75,7 @@ export default function ResourcesPage() {
 
       <ResourcesDirectoryClient />
 
-      <section className="flex flex-col gap-4 rounded-lg border border-slate-200/80 bg-white/80 p-5 shadow-lg shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60 md:flex-row md:items-center md:justify-between">
+      <section className="workstation-card flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-sm font-semibold text-slate-950 dark:text-white">回到工具主线</p>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">报价、装柜、国家资料和节假日仍然是站点的核心入口。</p>

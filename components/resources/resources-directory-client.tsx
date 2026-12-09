@@ -49,7 +49,7 @@ export function ResourcesDirectoryClient() {
   return (
     <section className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="space-y-4 rounded-lg border border-white/70 bg-white/85 p-4 shadow-lg shadow-slate-900/4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/70">
+        <div className="workstation-card space-y-4 p-4">
           <div className="relative">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
