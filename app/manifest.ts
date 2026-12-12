@@ -8,6 +8,8 @@ import type { MetadataRoute } from 'next'
 import { SITE_NAME } from '@/lib/site'
 import { TOOL_REGISTRY } from '@/lib/tools/registry'
 
+export const dynamic = 'force-static'
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${SITE_NAME} - 外贸实用工具集`,

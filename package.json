@@ -13,6 +13,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-og.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint app components lib",

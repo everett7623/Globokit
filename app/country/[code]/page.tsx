@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
   const title = `${country.name_cn}（${country.name_en}）外贸资料：节假日、时差、货币与电压插头 | ${SITE_NAME}`
   const description = `${country.name_cn}（${country.iso2}）外贸实用档案：货币 ${country.currency_name_cn}（${country.currency_code}）、区号 ${country.dial_code}、电压 ${country.voltage} / 插头 ${country.power_plug}、时区 ${country.timezone} 及 2026–2027 节假日查询。`
   const path = `/country/${country.iso2.toLowerCase()}`
-  const ogImageUrl = buildAbsoluteUrl(`/api/og?country=${country.iso2.toLowerCase()}`)
+  const ogImageUrl = buildAbsoluteUrl(`/og/country-${country.iso2.toLowerCase()}.png`)
 
   return {
     title,

@@ -20,7 +20,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 核心架构铁律
 
-1. **工具注册表为唯一入口**：所有工具元数据集中定义在 `lib/tools/registry-{finance|logistics|general|barcode}.ts`，经 `lib/tools/registry.ts` 导出，自动驱动首页目录、导航栏、`Ctrl+K` 速搜、`/tools`、`sitemap.xml`、`/llms.txt`、`/llms-full.txt` 与 `/api/og`。**禁止在任何页面硬编码工具列表**。
+1. **工具注册表为唯一入口**：所有工具元数据集中定义在 `lib/tools/registry-{finance|logistics|general|barcode}.ts`，经 `lib/tools/registry.ts` 导出，自动驱动首页目录、导航栏、`Ctrl+K` 速搜、`/tools`、`sitemap.xml`、`/llms.txt`、`/llms-full.txt` 与构建期预生成的 OG 分享图（`scripts/generate-og.mjs` → `public/og/`）。**禁止在任何页面硬编码工具列表**。
 2. **工具路由标准接线**：每个 `app/tools/{slug}/` 必须同时具备 `layout.tsx`（调用 `createToolMetadata(slug)` 与 `createToolLayout(slug)`，自动注入 JSON-LD、专属 OG 图与服务端 `ToolGuideSection`）与 `page.tsx`。
 3. **算法与 UI 分离**：纯计算逻辑放 `lib/tools/{slug}.ts`（无副作用、可单测），页面与交互组件放 `app/tools/{slug}/`，超过 1000 行的静态数据抽离至 `lib/tools/data/*.json`。
 4. **React 19 & ESLint 10 约束**：严格遵守 `react-hooks/set-state-in-effect`，禁止在 `useEffect` 内同步调用 `setState`；订阅 `localStorage` 等外部状态必须使用 `useSyncExternalStore`（参见 `lib/client-hooks.ts`、`lib/recent-tools.ts`）。

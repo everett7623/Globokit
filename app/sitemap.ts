@@ -11,6 +11,8 @@ import { EN_TOP_TOOLS, isEnToolSlug } from '@/lib/i18n/en-tools'
 import { SITE_URL } from '@/lib/site'
 import { TOOL_REGISTRY } from '@/lib/tools/registry'
 
+export const dynamic = 'force-static'
+
 function absoluteUrl(path: string) {
   return new URL(path, SITE_URL).toString()
 }

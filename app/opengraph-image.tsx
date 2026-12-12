@@ -8,6 +8,8 @@ import { ImageResponse } from 'next/og'
 import { SITE_NAME } from '@/lib/site'
 import { TOOL_REGISTRY, getActiveCategories } from '@/lib/tools/registry'
 
+export const dynamic = 'force-static'
+
 export const alt = `${SITE_NAME} - Global Trade Control Desk`
 export const size = {
   width: 1200,
