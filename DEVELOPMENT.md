@@ -23,7 +23,6 @@ Globokit/
 │   ├── country/
 │   │   ├── page.tsx                # 全球 171 国外贸档案索引页（pSEO）
 │   │   └── [code]/page.tsx         # 单国外贸档案静态页（时差、节假日、货币、电压插头、工具互链）
-│   ├── api/og/route.tsx            # 按工具/国家动态生成 1200×630 OG 分享图
 │   ├── opengraph-image.tsx         # 全站默认 OG 分享图
 │   ├── manifest.ts                 # PWA Web App Manifest
 │   ├── robots.ts                   # 搜索引擎与 AI 爬虫放行策略
@@ -86,7 +85,7 @@ npm run test:release       # 校验远端 Git tag 与 GitHub Release（需网络
 2. **注册工具元数据**
    - 在 `lib/tools/registry-{finance|logistics|general|barcode}.ts` 添加条目，必填：`id`（与 `slug` 一致）、`slug`、`title`、`shortTitle`、`description`、`category`、`iconName`、`href`（`/tools/{slug}`）、`updatedAt`；强烈建议补齐 `keywords`、`seoTitle`、`seoDescription`、`useCases`、`relatedTools`。
    - 在 `lib/tools/registry-ui.ts` 配置该工具的图标配色；若使用了新 Lucide 图标，同步在 `components/home/home-data.ts` 的 `ICON_MAP` 登记。
-   - 注册表将自动驱动：首页目录、导航栏、`Ctrl+K` 速搜、`/tools`、`sitemap.xml`、`/llms.txt`、`/llms-full.txt` 与 `/api/og`。
+   - 注册表将自动驱动：首页目录、导航栏、`Ctrl+K` 速搜、`/tools`、`sitemap.xml`、`/llms.txt`、`/llms-full.txt` 与构建期预生成的 OG 分享图（`scripts/generate-og.mjs` → `public/og/`）。
 3. **创建路由布局** `app/tools/{slug}/layout.tsx`
    ```tsx
    import { createToolLayout, createToolMetadata } from '@/lib/tools/tool-seo'
@@ -118,7 +117,7 @@ Globokit 同时面向传统搜索引擎（Google / Bing / 百度）与生成式 
   - `app/llms.txt/route.ts` 与 `app/llms-full.txt/route.ts` 由注册表与国家库自动派生，无需手动维护。
 - **社交分享卡片**：
   - 站级默认图：`app/opengraph-image.tsx`。
-  - 工具/国家专属图：`app/api/og/route.tsx`（1200×630，零外部字体依赖，带 CDN 长缓存）。
+  - 工具/国家/指南专属图：构建期由 `scripts/generate-og.mjs` 预生成到 `public/og/`（1200×630，零外部字体依赖，prebuild 自动执行）。
 - **程序化 SEO（pSEO）**：
   - `/country` 与 `/country/[code]` 基于 `lib/tools/data/global-country-info.json`（171 国）与 2025–2027 节假日数据静态预渲染，并自动写入 `sitemap.xml`。
 

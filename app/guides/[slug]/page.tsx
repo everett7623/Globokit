@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!guide) return {}
 
   const path = `/guides/${guide.slug}`
-  const ogImageUrl = buildAbsoluteUrl(`/api/og?guide=${encodeURIComponent(guide.slug)}`)
+  const ogImageUrl = buildAbsoluteUrl(`/og/guide-${guide.slug}.png`)
 
   return {
     title: guide.seoTitle,
@@ -60,7 +60,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
   if (!guide) notFound()
 
   const path = `/guides/${guide.slug}`
-  const ogImageUrl = buildAbsoluteUrl(`/api/og?guide=${encodeURIComponent(guide.slug)}`)
+  const ogImageUrl = buildAbsoluteUrl(`/og/guide-${guide.slug}.png`)
   const relatedGuides = getRelatedGuides(guide.slug, 3)
 
   const structuredData = serializeJsonLd({

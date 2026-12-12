@@ -23,7 +23,7 @@ export function createToolMetadata(slug: string): Metadata {
   const title = tool.seoTitle ?? `${tool.title} | ${SITE_NAME}`
   const description = tool.seoDescription ?? tool.description
   const url = buildAbsoluteUrl(tool.href)
-  const ogImageUrl = buildAbsoluteUrl(`/api/og?slug=${encodeURIComponent(tool.slug)}`)
+  const ogImageUrl = buildAbsoluteUrl(`/og/tool-${tool.slug}.png`)
 
   const hasEnPage = isEnToolSlug(tool.slug)
   const alternates: Metadata['alternates'] = hasEnPage

@@ -17,3 +17,7 @@ tmp-*
 # 本地月度体检报告与 GSC 导出数据（不提交至公开仓库）
 reports/
 .local-gsc/
+
+# Cloudflare Pages 静态导出产物与构建期预生成 OG 图
+out/
+public/og/

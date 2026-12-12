@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const enPath = `/en/tools/${tool.slug}`
   const zhPath = `/tools/${tool.slug}`
-  const ogImageUrl = buildAbsoluteUrl(`/api/og?slug=${encodeURIComponent(tool.slug)}`)
+  const ogImageUrl = buildAbsoluteUrl(`/og/tool-${tool.slug}.png`)
 
   return {
     title: tool.seoTitle,
