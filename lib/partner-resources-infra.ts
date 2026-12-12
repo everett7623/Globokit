@@ -170,7 +170,7 @@ export const INFRA_PARTNER_RESOURCES: PartnerResource[] = [
     id: 'namecheap',
     name: 'Namecheap',
     type: '域名服务',
-    href: 'https://www.namecheap.com/',
+    href: 'https://go.uukk.de/namecheap',
     description: '常用域名注册商，适合域名、DNS、邮箱和基础主机集中管理。',
     bestFor: ['域名注册', 'DNS 管理', '邮箱服务'],
   },
