@@ -215,7 +215,7 @@ async function main() {
   record('404 页中文提示', (await bodyText()).includes('页面不存在'), 'ok')
 
   // 交互验证：代表性页面关键控件与错误态
-  await page.goto(BASE + '/tools/remittance-cost-calculator', { waitUntil: 'domcontentloaded' })
+  await page.goto(BASE + '/tools/remittance-cost-calculator', { waitUntil: 'networkidle' })
   await page.waitForSelector('#orderAmount')
   const amountBefore = await numbers()
   await page.locator('#orderAmount').fill('320000')
@@ -228,7 +228,7 @@ async function main() {
   record('收款页渠道开关', (await page.locator('button[aria-pressed]').count()) >= 5, 'count=' + (await page.locator('button[aria-pressed]').count()))
   await page.screenshot({ path: path.join(SHOT_DIR, 'remittance.png') })
 
-  await page.goto(BASE + '/tools/yaml-json-converter', { waitUntil: 'domcontentloaded' })
+  await page.goto(BASE + '/tools/yaml-json-converter', { waitUntil: 'networkidle' })
   await page.waitForSelector('#yaml-json-source')
   const outputValue = () => page.locator('textarea[aria-label="转换输出"]').inputValue()
   record('YAML 页默认产出结果', (await outputValue()).length > 0, 'len=' + (await outputValue()).length)
@@ -239,7 +239,7 @@ async function main() {
   await page.waitForTimeout(500)
   record('YAML 页错误提示与行号', (await bodyText()).includes('转换失败') && (await bodyText()).includes('第 1 行'), 'ok')
 
-  await page.goto(BASE + '/tools/server-cost-comparison', { waitUntil: 'domcontentloaded' })
+  await page.goto(BASE + '/tools/server-cost-comparison', { waitUntil: 'networkidle' })
   await page.waitForSelector('input[id$="-promo"]')
   const promoCount = await page.locator('input[id$="-promo"]').count()
   await page.getByRole('button', { name: '增加方案' }).click()
@@ -251,7 +251,7 @@ async function main() {
   record('成本页改套餐价刷新', JSON.stringify(costBefore) !== JSON.stringify(await numbers()), 'ok')
   record('成本页续费价告警', (await bodyText()).includes('续费价高于套餐价'), 'ok')
 
-  await page.goto(BASE + '/tools/inquiry-priority-scorer', { waitUntil: 'domcontentloaded' })
+  await page.goto(BASE + '/tools/inquiry-priority-scorer', { waitUntil: 'networkidle' })
   await page.waitForSelector('span.font-mono.text-3xl')
   const scoreSelector = 'span.font-mono.text-3xl'
   const scoreBefore = await page.locator(scoreSelector).first().textContent()

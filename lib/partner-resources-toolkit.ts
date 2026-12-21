@@ -1,5 +1,5 @@
 // 名称: 外贸实用工具与调研类资源清单
-// 描述: 维护邮件与安全检测、市场与竞品调研、以图搜图与找货，以及客户开发与跨语言 AI 效率工具
+// 描述: 维护邮件与安全检测、市场与竞品调研、以图搜图与找货，以及常用外贸效率工具
 // 路径: Globokit/lib/partner-resources-toolkit.ts
 // 作者: everettlabs
 // 更新时间: 2026-12-21
@@ -7,14 +7,6 @@
 import type { PartnerResource } from './partner-resources'
 
 export const TOOLKIT_PARTNER_RESOURCES: PartnerResource[] = [
-  {
-    id: 'rocketreach',
-    name: 'RocketReach',
-    type: '客户开发',
-    href: 'https://rocketreach.co/',
-    description: '按公司、职位与关键词检索海外决策人邮箱及社媒联系方式，适合与邮件开发工具互补使用。',
-    bestFor: ['决策人邮箱', '线索检索', '客户开发'],
-  },
   {
     id: 'mxtoolbox',
     name: 'MXToolbox',
@@ -40,23 +32,6 @@ export const TOOLKIT_PARTNER_RESOURCES: PartnerResource[] = [
     href: 'https://www.virustotal.com/gui/home/search',
     description: '使用多引擎在线检测独立站域名、发信 IP 或陌生询盘附件是否被杀毒与安全厂商标红。',
     bestFor: ['域名安全', 'IP 声誉', '附件查毒'],
-  },
-  {
-    id: 'similarweb',
-    name: 'SimilarWeb',
-    type: '市场与竞品调研',
-    href: 'https://www.similarweb.com/',
-    description: '查看海外竞品独立站访问量、主要国家来源、流量渠道分布与社媒引流结构。',
-    bestFor: ['竞品流量', '国家分布', '渠道分析'],
-    badge: '常用',
-  },
-  {
-    id: 'semrush',
-    name: 'Semrush',
-    type: '市场与竞品调研',
-    href: 'https://www.semrush.com/',
-    description: '一站式独立站 SEO 与数字营销分析平台，支持关键词排名、外链结构与竞品广告调研。',
-    bestFor: ['SEO 调研', '关键词分析', '外链研究'],
   },
   {
     id: 'google-trends',
@@ -126,36 +101,11 @@ export const TOOLKIT_PARTNER_RESOURCES: PartnerResource[] = [
     bestFor: ['局部框选搜图', '直连可用', '产品识别'],
   },
   {
-    id: 'immersive-translate',
-    name: '沉浸式翻译',
-    type: 'AI 工具',
-    href: 'https://immersivetranslate.com/',
-    description: '双语对照网页、PDF 文档、外贸邮件与海外视频字幕翻译插件，显著提升跨语种阅读效率。',
-    bestFor: ['双语对照', 'PDF 翻译', '海外网站浏览'],
-    badge: '常用',
-  },
-  {
     id: 'canva',
     name: 'Canva',
     type: 'AI 工具',
     href: 'https://www.canva.com/',
     description: '在线平面设计与模板工具，适合快速制作外贸产品画册、社媒配图与报价单封面。',
     bestFor: ['产品画册', '社媒配图', '模板设计'],
-  },
-  {
-    id: 'buffer',
-    name: 'Buffer',
-    type: 'AI 工具',
-    href: 'https://buffer.com/',
-    description: '海外社媒多账号排期与批量发布工具，覆盖 LinkedIn、Facebook、Instagram 与 X。',
-    bestFor: ['社媒排期', '多平台发布', '内容日历'],
-  },
-  {
-    id: 'elevenlabs',
-    name: 'ElevenLabs',
-    type: 'AI 工具',
-    href: 'https://elevenlabs.io/',
-    description: '高自然度多语种 AI 配音与声音本地化工具，适合外贸产品介绍视频与展会演示配音。',
-    bestFor: ['多语种配音', '产品视频', '本地化音频'],
   },
 ]

@@ -15,7 +15,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/generate-og.mjs",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/serve-out.cjs",
     "lint": "eslint app components lib",
     "test": "node scripts/run-tests.cjs",
     "test:unit-converter": "node scripts/assert-unit-converter.cjs",
