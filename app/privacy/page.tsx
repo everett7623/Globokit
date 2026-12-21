@@ -48,7 +48,7 @@ const STORAGE_KEYS = [
 const THIRD_PARTIES = [
   { service: 'open.er-api.com', usage: 'VPS 计算器与多币种换算器获取实时汇率，请求不携带任何个人数据' },
   { service: 'Google Analytics', usage: '匿名访问统计，用于了解工具使用情况' },
-  { service: 'Vercel', usage: '静态站点托管与 CDN 分发' },
+  { service: 'Cloudflare', usage: '静态站点托管与 CDN 分发' },
 ]
 
 export default function PrivacyPage() {

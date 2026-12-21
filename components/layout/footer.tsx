@@ -138,12 +138,12 @@ export function Footer() {
           <p className="text-center text-xs text-slate-500 dark:text-slate-400">
             Powered by{' '}
             <Link
-              href="https://vercel.com"
+              href="https://www.cloudflare.com"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium transition-colors hover:text-emerald-700 dark:hover:text-cyan-200"
             >
-              Vercel
+              Cloudflare
             </Link>
             {' '}&{' '}
             <Link

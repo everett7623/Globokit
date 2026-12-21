@@ -101,7 +101,7 @@ export default function AboutPage() {
       <section className="workstation-card p-5">
         <h2 className="text-lg font-semibold text-slate-950 dark:text-white">开源与反馈</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-          本项目以 GPL-3.0 协议开源，基于 Next.js 构建，托管于 Vercel。发现计算错误、缺少想要的工具，或想参与贡献，欢迎在 GitHub 提 Issue。
+          本项目以 GPL-3.0 协议开源，基于 Next.js 构建，托管于 Cloudflare。发现计算错误、缺少想要的工具，或想参与贡献，欢迎在 GitHub 提 Issue。
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a href="https://github.com/everett7623/Globokit" target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-950">
