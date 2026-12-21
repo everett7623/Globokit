@@ -14,12 +14,18 @@ import {
   MailCheck,
   MessageSquare,
   Network,
+  ScanSearch,
   Server,
+  ShieldCheck,
+  TrendingUp,
 } from 'lucide-react'
 import { PARTNER_RESOURCES, type PartnerResourceType } from '@/lib/partner-resources'
 
 const RESOURCE_TYPE_ORDER: PartnerResourceType[] = [
   '客户开发',
+  '邮件与安全检测',
+  '市场与竞品调研',
+  '以图搜图与找货',
   '代理网络',
   '浏览器环境',
   '企业数据',
@@ -37,6 +43,18 @@ export const RESOURCE_TYPE_META: Record<
   '客户开发': {
     icon: MailCheck, tone: 'text-emerald-600 dark:text-emerald-300', bg: 'bg-emerald-50 dark:bg-emerald-300/10',
     note: '客户搜索、邮件触达和线索管理。', slug: 'lead',
+  },
+  '邮件与安全检测': {
+    icon: ShieldCheck, tone: 'text-teal-600 dark:text-teal-300', bg: 'bg-teal-50 dark:bg-teal-300/10',
+    note: '发信黑名单排查、垃圾评分体检与域名安全检测。', slug: 'email-security',
+  },
+  '市场与竞品调研': {
+    icon: TrendingUp, tone: 'text-rose-600 dark:text-rose-300', bg: 'bg-rose-50 dark:bg-rose-300/10',
+    note: '独立站流量、SEO 关键词、搜索趋势与行业报告洞察。', slug: 'market-research',
+  },
+  '以图搜图与找货': {
+    icon: ScanSearch, tone: 'text-lime-600 dark:text-lime-300', bg: 'bg-lime-50 dark:bg-lime-300/10',
+    note: '用产品图反查海外同款、原图出处与竞品站点。', slug: 'image-search',
   },
   '代理网络': {
     icon: Network, tone: 'text-cyan-600 dark:text-cyan-300', bg: 'bg-cyan-50 dark:bg-cyan-300/10',

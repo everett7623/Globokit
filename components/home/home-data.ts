@@ -49,6 +49,7 @@ import {
   ReceiptText,
   Ruler,
   ScanBarcode,
+  ScanSearch,
   Server,
   ShieldCheck,
   Ship,
@@ -103,6 +104,7 @@ const ICON_MAP: Record<string, ComponentType<{ className?: string }>> = {
   ReceiptText,
   Ruler,
   ScanBarcode,
+  ScanSearch,
   Server,
   ShieldCheck,
   Ship,
@@ -163,6 +165,9 @@ export const WORKFLOW_GROUPS: Array<{
 
 export const PARTNER_TYPE_META: Record<PartnerResourceType, { icon: ComponentType<{ className?: string }>; tone: string }> = {
   '客户开发': { icon: MailCheck, tone: 'text-emerald-600 dark:text-emerald-300' },
+  '邮件与安全检测': { icon: ShieldCheck, tone: 'text-teal-600 dark:text-teal-300' },
+  '市场与竞品调研': { icon: TrendingUp, tone: 'text-rose-600 dark:text-rose-300' },
+  '以图搜图与找货': { icon: ScanSearch, tone: 'text-lime-600 dark:text-lime-300' },
   '代理网络': { icon: Network, tone: 'text-cyan-600 dark:text-cyan-300' },
   '浏览器环境': { icon: Fingerprint, tone: 'text-violet-600 dark:text-violet-300' },
   '企业数据': { icon: Database, tone: 'text-amber-600 dark:text-amber-300' },

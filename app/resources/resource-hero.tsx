@@ -29,7 +29,7 @@ export function ResourceHero() {
             外贸业务资源精选
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 md:text-base dark:text-slate-300">
-            把客户开发、代理网络、浏览器环境、主机建站、域名、账号支付、AI 服务和验证资源统一收纳，作为工具站之外的业务补充入口。
+            把客户开发、邮件与安全检测、市场竞品调研、以图搜图找货、代理网络、主机建站、域名、账号支付、AI 效率与验证资源统一收纳，作为工具站之外的业务补充入口。
           </p>
         </div>
 

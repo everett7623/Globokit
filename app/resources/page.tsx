@@ -14,8 +14,8 @@ import { PARTNER_RESOURCES } from '@/lib/partner-resources'
 import { buildAbsoluteUrl, buildCollectionPageSchema } from '@/lib/seo-schema'
 import { SITE_NAME } from '@/lib/site'
 
-const resourcesTitle = `外贸业务资源精选 - 代理、主机、域名、账号与 AI 服务 | ${SITE_NAME}`
-const resourcesDescription = '精选可配合 Globokit 工具站使用的外贸业务资源，覆盖客户开发、代理网络、浏览器环境、主机建站、域名服务、账号支付、AI 工具和验证服务。'
+const resourcesTitle = `外贸业务资源精选 - 邮件检测、竞品调研、以图搜图、代理建站与 AI 服务 | ${SITE_NAME}`
+const resourcesDescription = '精选可配合 Globokit 工具站使用的外贸业务资源，覆盖客户开发、邮件与安全检测、市场与竞品调研、以图搜图找货、代理网络、主机建站、域名服务、账号支付与 AI 效率工具。'
 
 export const metadata: Metadata = {
   title: resourcesTitle,

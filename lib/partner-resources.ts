@@ -2,13 +2,17 @@
 // 描述: 统一导出外贸业务资源类型与全量精选清单，驱动首页与 /resources 业务资源页
 // 路径: Globokit/lib/partner-resources.ts
 // 作者: everettlabs
-// 更新时间: 2026-11-30
+// 更新时间: 2026-12-21
 
 import { GROWTH_PARTNER_RESOURCES } from './partner-resources-growth'
 import { INFRA_PARTNER_RESOURCES } from './partner-resources-infra'
+import { TOOLKIT_PARTNER_RESOURCES } from './partner-resources-toolkit'
 
 export type PartnerResourceType =
   | '客户开发'
+  | '邮件与安全检测'
+  | '市场与竞品调研'
+  | '以图搜图与找货'
   | '代理网络'
   | '浏览器环境'
   | '企业数据'
@@ -30,5 +34,6 @@ export interface PartnerResource {
 
 export const PARTNER_RESOURCES: PartnerResource[] = [
   ...GROWTH_PARTNER_RESOURCES,
+  ...TOOLKIT_PARTNER_RESOURCES,
   ...INFRA_PARTNER_RESOURCES,
 ]
