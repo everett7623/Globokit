@@ -19,11 +19,12 @@ Globokit/
 │   ├── tools/
 │   │   ├── layout.tsx              # 工具公共外壳（面包屑 ToolBreadcrumb + 底部 RelatedTools）
 │   │   ├── page.tsx                # 全部工具目录（支持 ?q= 实时筛选与分类锚点）
-│   │   └── {slug}/                 # 53 个工具路由（每个目录含 layout.tsx + page.tsx + 拆分组件）
+│   │   └── {slug}/                 # 55 个工具路由（每个目录含 layout.tsx + page.tsx + 拆分组件）
 │   ├── country/
 │   │   ├── page.tsx                # 全球 171 国外贸档案索引页（pSEO）
 │   │   └── [code]/page.tsx         # 单国外贸档案静态页（时差、节假日、货币、电压插头、工具互链）
-│   ├── opengraph-image.tsx         # 全站默认 OG 分享图
+│   ├── guides/                     # 8 篇决策型外贸实操指南（Article + FAQPage JSON-LD）
+│   ├── opengraph-image.tsx         # 全站默认 OG 分享图（工具/国家/指南专属 OG 由 scripts/generate-og.mjs 预生成至 public/og/）
 │   ├── manifest.ts                 # PWA Web App Manifest
 │   ├── robots.ts                   # 搜索引擎与 AI 爬虫放行策略
 │   ├── sitemap.ts                  # 基于工具注册表与国家库自动生成站点地图
@@ -133,7 +134,7 @@ Globokit 同时面向传统搜索引擎（Google / Bing / 百度）与生成式 
 ### 2. 纯前端隐私与本地存储规范
 - 所有 `localStorage` 读写必须通过 `useSyncExternalStore` 订阅（符合 React 19 `react-hooks/set-state-in-effect` 规范），并做好隐私模式 `try/catch` 兜底。
 - **强制同步规则**：每新增一个 `localStorage` 键名，必须同步登记到 `app/privacy/page.tsx` 的 `STORAGE_KEYS` 表格中。
-- **CSP 边界**：外部网络请求受 `next.config.js` 的 `Content-Security-Policy` 严格限制（当前仅放行 `open.er-api.com` 与 GA4 统计域）。
+- **CSP 边界**：外部网络请求受 `public/_headers` 的 `Content-Security-Policy` 严格限制（Cloudflare Pages 托管自动下发，本地 `npm start` 通过 `scripts/serve-out.cjs` 同步还原；当前仅放行 `open.er-api.com` 与 GA4 统计域）。
 
 ---
 
@@ -168,9 +169,10 @@ Globokit 同时面向传统搜索引擎（Google / Bing / 百度）与生成式 
 
 | 阶段 | 方向 | 核心动作与预期收益 | 状态 |
 | :--- | :--- | :--- | :--- |
-| **P0 · 已落地** | SEO/GEO 技术底座 | `llms.txt`、JSON-LD 图谱、动态 `/api/og`、服务端 `ToolGuideSection`、`Ctrl+K` 速搜 | ✅ 已上线 |
+| **P0 · 已落地** | SEO/GEO 技术底座 | `llms.txt`、JSON-LD 图谱、构建期预生成 OG 图（`public/og/`）、服务端 `ToolGuideSection`、`Ctrl+K` 速搜 | ✅ 已上线 |
 | **P0 · 已落地** | 程序化 SEO 国家档案 | `/country` + 171 个 `/country/[code]` 静态页，收割国家节假日/时差/插头/货币长尾词 | ✅ 已上线 |
-| **P0 · 已落地** | 数据闭环、留存与资源页 | GA4 轻量交互事件（复制/速搜/置顶/资源点击）、首页常用工具置顶收藏、39 条精选业务资源与实时筛选 | ✅ 已上线 |
-| **P1 · 已落地** | 依赖安全与收录提速 | `next@16.4.6` 安全补丁同步、生产依赖 0 漏洞审计通过；待外部站长平台提交 Bing IndexNow / GSC / 百度 | ✅ 依赖已同步 |
-| **P1 · 已落地** | 决策型实操指南 `/guides` | 首批 6 篇高频实操指南（FOB/CIF/DDP、装柜 CBM、空运泡重、出口退税、L/C 审单贴现、单证催款），含 Article + FAQPage JSON-LD 与双向工具互链 | ✅ 已上线 |
+| **P0 · 已落地** | 数据闭环、留存与资源页 | GA4 轻量交互事件（复制/速搜/置顶/资源点击）、首页常用工具置顶收藏、51 条精选业务资源（12 分类）与实时筛选 | ✅ 已上线 |
+| **P1 · 已落地** | 依赖安全与收录提速 | 依赖安全补丁持续同步、生产依赖 0 漏洞审计通过；待外部站长平台提交 Bing IndexNow / GSC / 百度 | ✅ 依赖已同步 |
+| **P1 · 已落地** | 决策型实操指南 `/guides` | 8 篇高频实操指南（FOB/CIF/DDP、装柜 CBM、空运泡重、出口退税、L/C 审单贴现、单证催款、国际收款对比、开发信送达率），含 Article + FAQPage JSON-LD 与双向工具互链 | ✅ 已上线 |
 | **P2 · 已落地** | 裂变分享、抬头记忆与英文版 `/en` | 核心 6 计算器「一键分享链接」、单证三件套「公司抬头本地记忆」、装柜混摆/间隙/门高算法升级、Top 10 工具 `/en` 英文版与双向 `hreflang` | ✅ 已上线 |
+| **P3 · 已落地** | 外贸获客与内容效率闭环 | Cloudflare Pages 静态导出与零依赖预览校验服务（`scripts/serve-out.cjs`）、外贸开发信垃圾词自检器、171 国外贸营销内容日历生成器 | ✅ 已上线 |

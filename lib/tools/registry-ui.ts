@@ -23,6 +23,14 @@ export const TOOL_UI_CONFIG: Record<
     color: 'text-emerald-600',
     bgColor: 'bg-emerald-50',
   },
+  'email-spam-checker': {
+    color: 'text-rose-600',
+    bgColor: 'bg-rose-50',
+  },
+  'trade-content-calendar': {
+    color: 'text-emerald-600',
+    bgColor: 'bg-emerald-50',
+  },
   'image-compressor': {
     color: 'text-rose-500',
     bgColor: 'bg-rose-50',

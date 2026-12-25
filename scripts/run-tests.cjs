@@ -40,6 +40,8 @@ const scripts = [
   'assert-lc-discount.cjs',
   'assert-payment-risk.cjs',
   'assert-image-compressor.cjs',
+  'assert-email-spam-checker.cjs',
+  'assert-trade-content-calendar.cjs',
   'assert-design-and-cls-guard.cjs',
 ]
 

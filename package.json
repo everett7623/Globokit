@@ -47,6 +47,8 @@
     "test:lc-discount": "node scripts/assert-lc-discount.cjs",
     "test:payment-risk": "node scripts/assert-payment-risk.cjs",
     "test:image-compressor": "node scripts/assert-image-compressor.cjs",
+    "test:email-spam": "node scripts/assert-email-spam-checker.cjs",
+    "test:content-calendar": "node scripts/assert-trade-content-calendar.cjs",
     "test:release": "node scripts/assert-release-consistency.cjs",
     "test:category-backfill": "node scripts/assert-category-backfill.cjs",
     "typecheck": "tsc --noEmit",

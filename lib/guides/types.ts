@@ -4,7 +4,7 @@
 // 作者: everettlabs
 // 更新时间: 2026-12-01
 
-export type GuideCategory = '报价与财务' | '物流与装柜' | '单证与收款'
+export type GuideCategory = '报价与财务' | '物流与装柜' | '单证与收款' | '客户开发与沟通'
 
 export interface GuideFormula {
   label: string

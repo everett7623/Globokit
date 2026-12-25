@@ -5,16 +5,18 @@
 // 更新时间: 2026-12-01
 
 import { airFreightVolumetricWeightGuide } from './articles/air-freight-volumetric-weight'
+import { coldEmailDeliverabilityGuide } from './articles/cold-email-deliverability-guide'
 import { containerLoadingCbmGuide } from './articles/container-loading-cbm-guide'
 import { exportDocsAndPaymentCollectionGuide } from './articles/export-docs-and-payment-collection'
 import { exportTaxRebateProfitGuide } from './articles/export-tax-rebate-profit'
 import { fobCifDdpPricingGuide } from './articles/fob-cif-ddp-pricing'
+import { internationalPaymentMethodsComparisonGuide } from './articles/international-payment-methods-comparison'
 import { lcDiscrepancyAndDiscountGuide } from './articles/lc-discrepancy-and-discount'
 import type { GuideCategory, TradeGuide } from './types'
 
 export type { GuideCategory, GuideFaq, GuideFormula, GuideSection, GuideTable, TradeGuide } from './types'
 
-export const GUIDE_CATEGORIES: GuideCategory[] = ['报价与财务', '物流与装柜', '单证与收款']
+export const GUIDE_CATEGORIES: GuideCategory[] = ['报价与财务', '物流与装柜', '单证与收款', '客户开发与沟通']
 
 export const TRADE_GUIDES: TradeGuide[] = [
   fobCifDdpPricingGuide,
@@ -23,6 +25,8 @@ export const TRADE_GUIDES: TradeGuide[] = [
   exportTaxRebateProfitGuide,
   lcDiscrepancyAndDiscountGuide,
   exportDocsAndPaymentCollectionGuide,
+  internationalPaymentMethodsComparisonGuide,
+  coldEmailDeliverabilityGuide,
 ]
 
 const GUIDE_MAP = new Map<string, TradeGuide>(TRADE_GUIDES.map((guide) => [guide.slug, guide]))
@@ -40,6 +44,7 @@ export function getGuidesByCategory(): Record<GuideCategory, TradeGuide[]> {
     报价与财务: [],
     物流与装柜: [],
     单证与收款: [],
+    客户开发与沟通: [],
   }
   for (const guide of TRADE_GUIDES) {
     grouped[guide.category].push(guide)
