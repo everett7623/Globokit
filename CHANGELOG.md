@@ -4,12 +4,22 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-29
+
 ### 新增
 
-- 新增降价保利销量计算器：按报价、单位成本、成交费率与降价幅度测算利润损失和维持原利润所需销量，支持结果复制与无法保利提示；工具总数增至 53。
+- 新增降价保利销量计算器：按报价、单位成本、成交费率与降价幅度测算利润损失和维持原利润所需销量，支持结果复制与无法保利提示。
+- 新增外贸开发信垃圾词与送达率自检器（`/tools/email-spam-checker`）：本地检测促销夸大、金融敏感、群发痕迹、可疑诱导 4 类高危触发词，排查伪造 `RE:/FWD:` 前缀、大写占比与短链风险，输出评分与体检报告。
+- 新增外贸营销内容日历生成器（`/tools/trade-content-calendar`）：复用站内 171 国 2025–2027 节假日数据，按目标市场与季度推算节前预热节点，支持导出 Markdown 与防公式注入的 UTF-8 CSV。
+- 新增 FOB/CIF 英文报价邮件生成器（`/tools/quote-email-generator`）：支持 EXW/FOB/CFR/CIF/DAP/DDP 与 1–4 档阶梯单价、三种商务语气风格，自动输出港口与收款条款防坑检查提示；全站工具总数增至 **56**。
+- 扩充决策型外贸实操指南（`/guides` 6 篇 → 8 篇）：新增《外贸开发信送达率与 SPF/DKIM/DMARC 实战指南》与《外贸国际收款方式成本与风险对比指南》，内置公式块、对比表与双向工具互链。
+- 扩充英文版高频工具页（`/en` Top 10 → Top 15）：新增开发信垃圾词自检、英文报价邮件生成、171 国营销内容日历、邮件签名生成与国际收款风险速查英文页及双向 `hreflang`。
+- 扩充外贸业务资源页（`/resources`）：新增「邮件与安全检测」「市场与竞品调研」「以图搜图与找货」3 大分类及 12 个经核验的高频免费外贸工具（总资源 51 条、12 分类）。
+- 新增 3 组专项算法单元测试（`assert-email-spam-checker.cjs`、`assert-trade-content-calendar.cjs`、`assert-quote-email-generator.cjs`），全量单元测试扩展至 42 组。
 
 ### 优化与修复
 
+- 迁移 Cloudflare Pages 静态导出（`output: 'export'`），删除动态 `/api/og` 路由改为构建期 `scripts/generate-og.mjs` 预生成 OG 图，并新增零依赖静态预览服务 `scripts/serve-out.cjs`（还原 `public/_headers` 安全头与 404.html），修复 CI 真实浏览器验证。
 - 修复 8 个支持链接分享参数的核心计算器（报价利润、装柜、空运计费重、海运费用、到岸成本、出口退税、货物保险、信用证贴现）在 `<Suspense>` 客户端水合期间因无高度占位触发高 CLS 的问题，统一接入 `ToolSuspenseFallback` 稳定骨架屏占位。
 - 按 `DESIGN.md` 规范清理首页目录、关于页、业务资源页与收款风险页共 8 处静态卡片残留的 `backdrop-blur-xl` 玻璃拟态与 `shadow-lg`，统一收口为 `workstation-card` 并补齐统计数值 `tabular-nums`。
 - 将移动端页头搜索、主题切换与菜单按钮触控区由 40px 提升至 44px（`h-11 w-11`），满足移动端无障碍触控规范；新增 `scripts/assert-design-and-cls-guard.cjs` 防复发测试接入 `npm test`。
@@ -160,6 +170,7 @@
 - 统一国际条码生成器在搜索结果和页面中的展示名称。
 - 将条码载入示例替换为不关联外部供应商的虚构 GS1 受限流通测试数据。
 
+[0.11.0]: https://github.com/everett7623/Globokit/releases/tag/v0.11.0
 [0.10.0]: https://github.com/everett7623/Globokit/releases/tag/v0.10.0
 [0.9.0]: https://github.com/everett7623/Globokit/releases/tag/v0.9.0
 [0.8.0]: https://github.com/everett7623/Globokit/releases/tag/v0.8.0

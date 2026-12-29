@@ -1,6 +1,6 @@
 {
   "name": "Globokit",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "author": "everettlabs",
   "license": "GPL-3.0-only",
@@ -49,6 +49,7 @@
     "test:image-compressor": "node scripts/assert-image-compressor.cjs",
     "test:email-spam": "node scripts/assert-email-spam-checker.cjs",
     "test:content-calendar": "node scripts/assert-trade-content-calendar.cjs",
+    "test:quote-email": "node scripts/assert-quote-email-generator.cjs",
     "test:release": "node scripts/assert-release-consistency.cjs",
     "test:category-backfill": "node scripts/assert-category-backfill.cjs",
     "typecheck": "tsc --noEmit",

@@ -13,7 +13,7 @@ import { buildAbsoluteUrl, serializeJsonLd } from '@/lib/seo-schema'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
 const pageTitle = `Free International Trade Calculators & Export Docs | ${SITE_NAME}`
-const pageDescription = '10 free browser-local international trade tools: FOB/CIF/DDP quote calculator, 20GP/40HQ container load CBM calculator, air chargeable weight, cargo insurance, L/C discounting, and A4 invoice/packing list generators.'
+const pageDescription = '15 free browser-local international trade tools: FOB/CIF/DDP quote calculator & email generator, 20GP/40HQ container load CBM calculator, air chargeable weight, cargo insurance, L/C discounting, cold email spam checker, 171-country trade holiday calendar, and A4 invoice/packing list generators.'
 
 export const metadata: Metadata = {
   title: pageTitle,

@@ -31,6 +31,10 @@ export const TOOL_UI_CONFIG: Record<
     color: 'text-emerald-600',
     bgColor: 'bg-emerald-50',
   },
+  'quote-email-generator': {
+    color: 'text-cyan-700',
+    bgColor: 'bg-cyan-50',
+  },
   'image-compressor': {
     color: 'text-rose-500',
     bgColor: 'bg-rose-50',

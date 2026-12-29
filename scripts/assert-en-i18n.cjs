@@ -10,7 +10,7 @@ let count = 0
 const ok = (v, msg) => { count += 1; assert.ok(v, msg) }
 const equal = (a, b, msg) => { count += 1; assert.equal(a, b, msg) }
 
-equal(EN_TOP_TOOLS.length, 10, '英文版 Top 10 工具数量应为 10')
+equal(EN_TOP_TOOLS.length, 15, '英文版 Top 15 工具数量应为 15')
 
 for (const tool of EN_TOP_TOOLS) {
   ok(!seen.has(tool.slug), `英文工具 slug 唯一: ${tool.slug}`)

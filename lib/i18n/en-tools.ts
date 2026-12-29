@@ -1,8 +1,10 @@
-// 名称: 英文版 Top 10 外贸工具注册表
-// 描述: 维护面向海外搜索流量的 10 款高频外贸工具英文元数据、公式与 FAQ，用于 /en 与 hreflang 双向映射
+// 名称: 英文版 Top 15 外贸工具注册表
+// 描述: 维护面向海外搜索流量的 15 款高频外贸工具英文元数据、公式与 FAQ，用于 /en 与 hreflang 双向映射
 // 路径: Globokit/lib/i18n/en-tools.ts
 // 作者: everettlabs
-// 更新时间: 2026-12-01
+// 更新时间: 2026-12-29
+
+import { EN_EXTRA_TOOLS } from './en-tools-extra'
 
 export interface EnToolFaq {
   question: string
@@ -186,6 +188,7 @@ export const EN_TOP_TOOLS: EnToolMeta[] = [
       { question: 'Which Incoterms 2020 rules are sea-only?', answer: 'FAS, FOB, CFR, and CIF apply exclusively to sea and inland waterway transport. Use FCA, CPT, or CIP for air, express, and containerized multimodal shipments.' },
     ],
   },
+  ...EN_EXTRA_TOOLS,
 ]
 
 const EN_TOOL_MAP = new Map<string, EnToolMeta>(EN_TOP_TOOLS.map((tool) => [tool.slug, tool]))
