@@ -35,6 +35,14 @@ export const TOOL_UI_CONFIG: Record<
     color: 'text-cyan-700',
     bgColor: 'bg-cyan-50',
   },
+  'export-customs-checklist': {
+    color: 'text-amber-700',
+    bgColor: 'bg-amber-50',
+  },
+  'order-milestone-planner': {
+    color: 'text-indigo-600',
+    bgColor: 'bg-indigo-50',
+  },
   'image-compressor': {
     color: 'text-rose-500',
     bgColor: 'bg-rose-50',

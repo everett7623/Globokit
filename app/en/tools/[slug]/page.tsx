@@ -8,6 +8,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, Calculator, CheckCircle2, ChevronRight, Home, Languages } from 'lucide-react'
+import { EnEmailSpamChecker, EnQuoteEmailGenerator } from '@/components/en/en-communication-tools'
 import { EnLcDiscountCalculator, EnQuoteCalculator } from '@/components/en/en-finance-calculators'
 import { EnAirFreightCalculator, EnCargoInsuranceCalculator, EnContainerCalculator } from '@/components/en/en-logistics-calculators'
 import { Badge } from '@/components/ui/badge'
@@ -72,6 +73,10 @@ function renderInteractiveTool(slug: string) {
       return <EnQuoteCalculator />
     case 'lc-discount-calculator':
       return <EnLcDiscountCalculator />
+    case 'email-spam-checker':
+      return <EnEmailSpamChecker />
+    case 'quote-email-generator':
+      return <EnQuoteEmailGenerator />
     default:
       return null
   }

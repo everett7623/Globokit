@@ -19,11 +19,11 @@ Globokit/
 │   ├── tools/
 │   │   ├── layout.tsx              # 工具公共外壳（面包屑 ToolBreadcrumb + 底部 RelatedTools）
 │   │   ├── page.tsx                # 全部工具目录（支持 ?q= 实时筛选与分类锚点）
-│   │   └── {slug}/                 # 56 个工具路由（每个目录含 layout.tsx + page.tsx + 拆分组件）
+│   │   └── {slug}/                 # 58 个工具路由（每个目录含 layout.tsx + page.tsx + 拆分组件）
 │   ├── country/
 │   │   ├── page.tsx                # 全球 171 国外贸档案索引页（pSEO）
 │   │   └── [code]/page.tsx         # 单国外贸档案静态页（时差、节假日、货币、电压插头、工具互链）
-│   ├── guides/                     # 8 篇决策型外贸实操指南（Article + FAQPage JSON-LD）
+│   ├── guides/                     # 10 篇决策型外贸实操指南（Article + FAQPage JSON-LD）
 │   ├── opengraph-image.tsx         # 全站默认 OG 分享图（工具/国家/指南专属 OG 由 scripts/generate-og.mjs 预生成至 public/og/）
 │   ├── manifest.ts                 # PWA Web App Manifest
 │   ├── robots.ts                   # 搜索引擎与 AI 爬虫放行策略

@@ -22,6 +22,6 @@ for (const tool of EN_TOP_TOOLS) {
   ok(tool.faqs.length >= 1, `英文工具至少包含 1 条 FAQ: ${tool.slug}`)
 }
 
-equal(EN_TOP_TOOLS.filter((tool) => tool.hasEnCalculator).length, 5, '应内置 5 个交互式英文核心计算器')
+equal(EN_TOP_TOOLS.filter((tool) => tool.hasEnCalculator).length, 7, '应内置 7 个交互式英文核心工具')
 
 console.log(`英文版 Top 10 与 hreflang 映射：${count} 条校验通过`)

@@ -50,6 +50,8 @@
     "test:email-spam": "node scripts/assert-email-spam-checker.cjs",
     "test:content-calendar": "node scripts/assert-trade-content-calendar.cjs",
     "test:quote-email": "node scripts/assert-quote-email-generator.cjs",
+    "test:customs-checklist": "node scripts/assert-export-customs-checklist.cjs",
+    "test:milestone-planner": "node scripts/assert-order-milestone-planner.cjs",
     "test:release": "node scripts/assert-release-consistency.cjs",
     "test:category-backfill": "node scripts/assert-category-backfill.cjs",
     "typecheck": "tsc --noEmit",

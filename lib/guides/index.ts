@@ -5,8 +5,10 @@
 // 更新时间: 2026-12-01
 
 import { airFreightVolumetricWeightGuide } from './articles/air-freight-volumetric-weight'
+import { cartonPackagingAndPalletGuide } from './articles/carton-packaging-and-pallet-guide'
 import { coldEmailDeliverabilityGuide } from './articles/cold-email-deliverability-guide'
 import { containerLoadingCbmGuide } from './articles/container-loading-cbm-guide'
+import { exportCustomsDeclarationGuide } from './articles/export-customs-declaration-guide'
 import { exportDocsAndPaymentCollectionGuide } from './articles/export-docs-and-payment-collection'
 import { exportTaxRebateProfitGuide } from './articles/export-tax-rebate-profit'
 import { fobCifDdpPricingGuide } from './articles/fob-cif-ddp-pricing'
@@ -27,6 +29,8 @@ export const TRADE_GUIDES: TradeGuide[] = [
   exportDocsAndPaymentCollectionGuide,
   internationalPaymentMethodsComparisonGuide,
   coldEmailDeliverabilityGuide,
+  exportCustomsDeclarationGuide,
+  cartonPackagingAndPalletGuide,
 ]
 
 const GUIDE_MAP = new Map<string, TradeGuide>(TRADE_GUIDES.map((guide) => [guide.slug, guide]))

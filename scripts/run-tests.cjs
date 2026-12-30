@@ -43,6 +43,8 @@ const scripts = [
   'assert-email-spam-checker.cjs',
   'assert-trade-content-calendar.cjs',
   'assert-quote-email-generator.cjs',
+  'assert-export-customs-checklist.cjs',
+  'assert-order-milestone-planner.cjs',
   'assert-design-and-cls-guard.cjs',
 ]
 

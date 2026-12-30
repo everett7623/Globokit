@@ -17,7 +17,7 @@ export const EN_EXTRA_TOOLS: EnToolMeta[] = [
     seoDescription: 'Check your B2B sales and export outreach emails for spam trigger words, URL shorteners, and formatting red flags 100% locally in your browser.',
     keywords: ['cold email spam checker', 'spam trigger words checker', 'email deliverability test', 'B2B outreach spam score'],
     highlights: ['Detects promotional, financial, bulk & phishing trigger words', 'Flags fake RE:/FWD: prefixes and bit.ly short links', '100% browser-local — zero email text uploaded'],
-    hasEnCalculator: false,
+    hasEnCalculator: true,
     faqs: [
       { question: 'Why do B2B cold emails land in spam even without spam words?', answer: 'Missing SPF, DKIM, or DMARC DNS records, un-warmed sending domains, and public link shorteners are major spam triggers alongside copy issues.' },
       { question: 'Is my email draft sent to an external API?', answer: 'No. All lexical and structural checks execute strictly inside your browser.' },
@@ -33,7 +33,7 @@ export const EN_EXTRA_TOOLS: EnToolMeta[] = [
     seoDescription: 'Generate professional English export quotation emails with tiered MOQ pricing, Incoterms 2020 port validation tips, lead time, and T/T or L/C payment terms.',
     keywords: ['export quotation email template', 'FOB CIF price quote email', 'B2B sales quotation generator'],
     highlights: ['Supports Formal First Quote, Tiered Volume & Repeat Order styles', 'Auto-checks Incoterms 2020 port and duty boundaries', 'Verified clean against spam trigger word filters'],
-    hasEnCalculator: false,
+    hasEnCalculator: true,
     faqs: [
       { question: 'Should CIF be followed by the loading port or destination port?', answer: 'Under Incoterms 2020, CFR and CIF must always be followed by the named port of destination, whereas FOB is followed by the named port of shipment.' },
     ],
